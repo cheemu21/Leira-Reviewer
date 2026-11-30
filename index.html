@@ -41,7 +41,8 @@ h1{font-size:clamp(2rem, 5.5vw, 3.1rem); font-weight:800; letter-spacing:-.015em
 .sw{width:.8rem; height:.8rem; border-radius:3px; display:inline-block}
 
 /* nav */
-.nav{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding-block:.6rem; margin-bottom:.5rem}
+.nav{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding-block:.6rem; margin-bottom:.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem}
+.navlinks{flex:1; min-width:0}
 .navlinks{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:2px; scrollbar-width:thin}
 .navlinks a{font-family:var(--f-display); font-weight:600; font-size:.86rem; text-decoration:none; color:var(--ink); white-space:nowrap;
   padding:.3rem .7rem; border-radius:6px; border:1px solid var(--line); background:var(--surface)}
@@ -214,6 +215,24 @@ svg .cap{fill:var(--muted); font:500 10px var(--f-mono)}
 .fb .expl ol{padding-left:1.3rem; display:grid; gap:.2rem}
 .fb .expl p{margin-top:.25rem}
 .finalmsg{font-family:var(--f-display); font-weight:700; font-size:1.1rem; background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:8px; padding:.8rem 1rem}
+/* text finder */
+.searchtoggle{flex:none; display:inline-flex; align-items:center; gap:.35rem; font:600 .86rem var(--f-display); color:var(--bg); background:var(--accent); border:0; border-radius:6px; padding:.42rem .75rem; cursor:pointer}
+.searchtoggle[aria-expanded="true"]{background:var(--ink)}
+.searchbar{flex-basis:100%; display:flex; align-items:center; gap:.35rem; background:var(--surface); border:1.5px solid var(--accent); border-radius:8px; padding:.3rem .35rem .3rem .6rem}
+.searchbar[hidden]{display:none}
+.searchbar input{flex:1; min-width:0; font:inherit; font-size:16px; color:var(--ink); background:transparent; border:0; outline:none; padding:.35rem 0}
+.searchbar input::placeholder{color:var(--muted)}
+.findcount{font-family:var(--f-mono); font-size:.78rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.fbtn{flex:none; width:2.3rem; height:2.3rem; display:grid; place-items:center; font-size:1rem; color:var(--accent); background:var(--bg); border:1px solid var(--line); border-radius:6px; cursor:pointer}
+.fbtn:hover{border-color:var(--accent)}
+.fbtn:disabled{opacity:.4; cursor:default}
+mark.hit{background:#FFE08A; color:#2B1621; border-radius:2px; padding:0 1px}
+mark.hit.cur{background:var(--accent); color:#FFFFFF; box-shadow:0 0 0 2px var(--accent)}
+@media (max-width:640px){
+  .searchtoggle span{display:none}
+  .searchtoggle{padding:.55rem .65rem}
+  .findcount{font-size:.72rem}
+}
 /* ---------- phone layout ---------- */
 html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 .map-m{display:none}
@@ -299,7 +318,16 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
   <a href="#w15b"><small>W15</small>Experimental</a>
   <a href="#w16"><small>W16</small>Surveillance &amp; outbreaks</a>
   <a href="#practice">Practice</a>
-</div></nav>
+</div>
+<button class="searchtoggle" type="button" id="searchToggle" aria-expanded="false" aria-controls="searchBar" aria-label="Find text on this page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Find</span></button>
+<form class="searchbar" id="searchBar" role="search" hidden>
+  <input type="search" id="findInput" placeholder="Find a word, e.g. odds ratio" autocomplete="off" aria-label="Find text">
+  <span class="findcount" id="findCount" aria-live="polite"></span>
+  <button type="button" class="fbtn" id="findPrev" aria-label="Previous match">&#8593;</button>
+  <button type="button" class="fbtn" id="findNext" aria-label="Next match">&#8595;</button>
+  <button type="button" class="fbtn" id="findClose" aria-label="Close finder">&#10005;</button>
+</form>
+</nav>
 
 <!-- ================= MAP ================= -->
 <section class="unit" id="map">
@@ -1194,6 +1222,71 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
   }
   document.getElementById('resetQuiz').addEventListener('click', function(){ build(); document.getElementById('practice').scrollIntoView(); });
   build();
+})();
+</script>
+<script>
+(function(){
+  var toggle=document.getElementById('searchToggle'), bar=document.getElementById('searchBar'), input=document.getElementById('findInput'),
+      count=document.getElementById('findCount'), prev=document.getElementById('findPrev'), next=document.getElementById('findNext'), close=document.getElementById('findClose');
+  var root=document.querySelector('.wrap'), hits=[], cur=-1, timer=null, lastQ='';
+  function clear(){
+    root.querySelectorAll('mark.hit').forEach(function(m){ var p=m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+    hits=[]; cur=-1;
+  }
+  function visible(el){ return !!(el.offsetParent || el.getClientRects().length); }
+  function search(q){
+    clear();
+    q=q.trim(); lastQ=q;
+    if(q.length<2){ count.textContent=q.length?'Type 2+ letters':''; setBtns(); return; }
+    var needle=q.toLowerCase(), nodes=[];
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+      var el=n.parentElement;
+      if(!n.nodeValue.trim() || !el) return NodeFilter.FILTER_REJECT;
+      if(el.closest('script,style,svg,.nav,button.opt') || !visible(el)) return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.toLowerCase().indexOf(needle)>-1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }});
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var text=n.nodeValue, low=text.toLowerCase(), i=0, j, frag=document.createDocumentFragment();
+      while((j=low.indexOf(needle,i))>-1){
+        if(j>i) frag.appendChild(document.createTextNode(text.slice(i,j)));
+        var m=document.createElement('mark'); m.className='hit'; m.textContent=text.slice(j,j+q.length); frag.appendChild(m); hits.push(m);
+        i=j+q.length;
+      }
+      if(i<text.length) frag.appendChild(document.createTextNode(text.slice(i)));
+      n.parentNode.replaceChild(frag,n);
+    });
+    if(hits.length){ go(0); } else { count.textContent='No matches'; setBtns(); }
+  }
+  function go(k){
+    if(!hits.length) return;
+    if(cur>-1 && hits[cur]) hits[cur].classList.remove('cur');
+    cur=(k+hits.length)%hits.length;
+    var m=hits[cur]; m.classList.add('cur');
+    var d=m.closest('details'); if(d) d.open=true;
+    m.scrollIntoView({block:'center', behavior:'smooth'});
+    count.textContent=(cur+1)+' of '+hits.length;
+    setBtns();
+  }
+  function setBtns(){ prev.disabled=next.disabled=hits.length<2; }
+  function open(){ bar.hidden=false; toggle.setAttribute('aria-expanded','true'); input.focus(); input.select(); }
+  function shut(){ clear(); input.value=''; count.textContent=''; bar.hidden=true; toggle.setAttribute('aria-expanded','false'); toggle.focus(); }
+  toggle.addEventListener('click',function(){ bar.hidden?open():shut(); });
+  close.addEventListener('click',shut);
+  next.addEventListener('click',function(){ go(cur+1); });
+  prev.addEventListener('click',function(){ go(cur-1); });
+  input.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){ search(input.value); },220); });
+  bar.addEventListener('submit',function(e){ e.preventDefault(); });
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); clearTimeout(timer); if(input.value.trim()!==lastQ) search(input.value); else go(e.shiftKey?cur-1:cur+1); }
+    if(e.key==='Escape'){ e.preventDefault(); shut(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); open(); }
+  });
+  // the quiz rebuilds its cards on "Start over"; drop stale matches when that happens
+  var rq=document.getElementById('resetQuiz'); if(rq) rq.addEventListener('click',function(){ if(!bar.hidden && input.value.trim().length>1) setTimeout(function(){ search(input.value); },0); });
+  setBtns();
 })();
 </script>
 

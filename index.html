@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leira Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: field notebook. Design map + finder first, then one section per lecture, then practice. White and pink, always light (user's choice). Exposure = amber, disease = violet, study logic = pink. */
+:root{
+  --bg:#FFFFFF; --surface:#FFF6F9; --ink:#2B1621; --muted:#7A5A69; --line:#F2D3E0;
+  --accent:#D1306A; --accent-soft:#FDE3EE;
+  --expo:#B25E0E; --expo-soft:#FDF0E2; --dis:#7A3DB0; --dis-soft:#F2E7FB; color-scheme:light;
+  --f-display:"Archivo", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 4rem}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+.wrap{max-width:1060px; margin:0 auto}
+h1,h2,h3,h4{font-family:var(--f-display); text-wrap:balance; line-height:1.2; margin:0}
+p{margin:0}
+ul,ol{margin:0}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+.ex{color:var(--expo); font-weight:700}
+.dx{color:var(--dis); font-weight:700}
+
+/* header */
+.top{padding-block:2.5rem 1.25rem; display:grid; gap:.7rem}
+.eyebrow{font-family:var(--f-mono); font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+h1{font-size:clamp(2rem, 5.5vw, 3.1rem); font-weight:800; letter-spacing:-.015em}
+.lede{color:var(--muted); max-width:66ch}
+.legend{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.92rem; color:var(--muted)}
+.legend span{display:inline-flex; align-items:center; gap:.4rem}
+.sw{width:.8rem; height:.8rem; border-radius:3px; display:inline-block}
+
+/* nav */
+.nav{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding-block:.6rem; margin-bottom:.5rem}
+.navlinks{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:2px; scrollbar-width:thin}
+.navlinks a{font-family:var(--f-display); font-weight:600; font-size:.86rem; text-decoration:none; color:var(--ink); white-space:nowrap;
+  padding:.3rem .7rem; border-radius:6px; border:1px solid var(--line); background:var(--surface)}
+.navlinks a:hover{border-color:var(--accent); color:var(--accent)}
+.navlinks a small{font-family:var(--f-mono); font-weight:400; color:var(--muted); margin-right:.3rem}
+
+/* sections */
+.unit{padding-block:2.25rem .5rem; display:grid; gap:1.6rem}
+.unit-head{display:grid; gap:.45rem; border-top:3px solid var(--accent); padding-top:1rem}
+.unit-head .no{font-family:var(--f-mono); font-size:.78rem; color:var(--muted); letter-spacing:.06em; text-transform:uppercase}
+.unit-head h2{font-size:clamp(1.55rem, 4vw, 2.2rem); font-weight:800}
+.unit-head p{color:var(--muted); max-width:70ch}
+.ilo{font-size:.95rem; color:var(--muted); padding-left:1.2rem; display:grid; gap:.15rem; max-width:72ch}
+h3{font-size:1.25rem; font-weight:700; display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .6rem}
+h3 small{font:400 .78rem var(--f-mono); color:var(--muted); letter-spacing:.04em}
+h4{font-size:1.02rem; font-weight:700}
+.block{display:grid; gap:.9rem; min-width:0}
+.block > p, .prose{max-width:72ch}
+.bul{padding-left:1.2rem; display:grid; gap:.3rem; max-width:72ch}
+.bul li::marker{color:var(--accent)}
+.num{padding-left:1.4rem; display:grid; gap:.35rem; max-width:72ch}
+.num li::marker{font-family:var(--f-mono); color:var(--accent); font-weight:500}
+
+/* cards */
+.grid2{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:.8rem}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:.8rem}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.95rem 1.05rem; display:grid; gap:.45rem; align-content:start; min-width:0}
+.card h4 .tag{font:500 .7rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.15rem}
+.card p, .card li{font-size:.95rem}
+.card .bul{gap:.2rem}
+.card.key{border-color:var(--accent); box-shadow:inset 3px 0 0 var(--accent)}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:.25rem .8rem; font-size:.95rem; margin:0}
+.kv dt{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding-top:.2rem}
+.kv dd{margin:0; min-width:0}
+.pro, .con{font-size:.93rem}
+.pro b{color:var(--accent)} .con b{color:var(--dis)}
+
+/* why + notes */
+.why{display:block; font-size:.92rem; line-height:1.5; background:var(--accent-soft); padding:.5rem .75rem; border-radius:6px; max-width:76ch}
+.why > b:first-child{color:var(--accent); font-family:var(--f-mono); font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.35rem}
+.note{font-size:.92rem; padding:.5rem .75rem; border-radius:6px; background:var(--expo-soft); max-width:76ch}
+.note > b:first-child{color:var(--expo); font-family:var(--f-mono); font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.35rem}
+.example{font-size:.93rem; border-left:3px solid var(--line); padding:.15rem 0 .15rem .8rem; color:var(--ink); max-width:74ch}
+.example > b:first-child{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-right:.35rem}
+a{color:var(--accent)}
+
+/* tables */
+.tbl{overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:.93rem}
+th,td{padding:.5rem .8rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+thead th{font-family:var(--f-display); font-weight:700; background:var(--accent-soft); white-space:nowrap}
+tbody th{font-family:var(--f-display); font-weight:600; white-space:nowrap}
+tr:last-child td, tr:last-child th{border-bottom:0}
+td ul{padding-left:1.05rem; display:grid; gap:.15rem}
+.tbl.wide table{min-width:760px}
+
+/* 2x2 tables */
+.two{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:.9rem}
+.tt{border-collapse:separate; border-spacing:3px; width:auto; font-family:var(--f-mono); font-size:.95rem}
+.tt th, .tt td{border:0; padding:.45rem .7rem; text-align:center; border-radius:4px}
+.tt .hx{background:var(--expo-soft); color:var(--expo); font-family:var(--f-display); font-weight:700}
+.tt .hd{background:var(--dis-soft); color:var(--dis); font-family:var(--f-display); font-weight:700}
+.tt .cell{background:var(--surface); border:1px solid var(--line); font-weight:500; min-width:3.2rem}
+.tt .tot{color:var(--muted)}
+.tt .blank{background:transparent}
+.formula{font-family:var(--f-mono); font-size:.95rem; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:.55rem .8rem; overflow-x:auto; white-space:nowrap}
+.formula .ex, .formula .dx{font-weight:500}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .15rem}
+.frac span:first-child{border-bottom:1.5px solid currentColor; padding:0 .2rem}
+.frac span:last-child{padding:0 .2rem}
+
+/* map */
+.map{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:1rem; overflow-x:auto}
+.tree{min-width:700px; display:grid; gap:.6rem}
+.tree .row{display:grid; gap:.5rem}
+.node{border:1.5px solid var(--line); border-radius:6px; padding:.45rem .6rem; text-align:center; font-family:var(--f-display); font-weight:600; font-size:.9rem; background:var(--bg); text-decoration:none; color:var(--ink); display:block}
+a.node:hover{border-color:var(--accent); color:var(--accent)}
+.node small{display:block; font-family:var(--f-body); font-weight:400; font-size:.78rem; color:var(--muted)}
+.node.root{background:var(--accent); color:var(--bg); border-color:var(--accent)}
+.node.obs{border-color:var(--accent)}
+.node.exp{border-color:var(--dis)}
+.brace{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.04em; text-transform:uppercase; text-align:center; padding:.3rem; border-top:2px solid var(--line); color:var(--muted)}
+.brace.gen{border-color:var(--accent)} .brace.test{border-color:var(--dis)}
+.strength{display:flex; align-items:center; gap:.6rem; font-family:var(--f-mono); font-size:.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+.strength::before{content:""; flex:1; height:6px; border-radius:3px; background:linear-gradient(90deg, var(--accent-soft), var(--accent))}
+
+/* finder */
+.finder{background:var(--surface); border:1.5px solid var(--accent); border-radius:10px; padding:1.1rem 1.2rem; display:grid; gap:.8rem}
+.finder .trail{display:flex; flex-wrap:wrap; gap:.35rem; font-size:.82rem}
+.finder .trail span{background:var(--accent-soft); color:var(--ink); border-radius:999px; padding:.1rem .6rem}
+.finder .q{font-family:var(--f-display); font-weight:700; font-size:1.15rem}
+.finder .hint{color:var(--muted); font-size:.92rem}
+.finder .opts{display:flex; flex-wrap:wrap; gap:.5rem}
+.btn{font:600 .92rem var(--f-display); padding:.5rem .9rem; border-radius:6px; cursor:pointer; border:1.5px solid var(--accent); background:transparent; color:var(--accent)}
+.btn:hover{background:var(--accent-soft)}
+.btn.solid{background:var(--accent); color:var(--bg)}
+.btn.ghost{border-color:var(--line); color:var(--muted)}
+.result{display:grid; gap:.4rem; border-left:4px solid var(--accent); padding-left:.85rem}
+.result .name{font-family:var(--f-display); font-weight:800; font-size:1.4rem}
+
+/* timelines */
+.tlgrid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:.8rem}
+.tl{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.8rem .9rem; display:grid; gap:.4rem; min-width:0}
+.tl svg{width:100%; height:auto; display:block}
+.tl p{font-size:.9rem; color:var(--muted)}
+svg .axis{stroke:var(--line); stroke-width:2}
+svg .tick{fill:var(--muted); font:500 11px var(--f-mono); letter-spacing:.04em}
+svg .eb{fill:var(--expo-soft); stroke:var(--expo); stroke-width:1.5}
+svg .db{fill:var(--dis-soft); stroke:var(--dis); stroke-width:1.5}
+svg .et{fill:var(--expo); font:700 12px var(--f-display)}
+svg .dt{fill:var(--dis); font:700 12px var(--f-display)}
+svg .arr{stroke:var(--accent); stroke-width:2.5; fill:none}
+svg .arrh{fill:var(--accent)}
+svg .lbl{fill:var(--accent); font:600 11px var(--f-body)}
+svg .you{fill:var(--ink)}
+svg .yout{fill:var(--ink); font:600 10px var(--f-mono)}
+svg .q{fill:var(--accent); font:800 16px var(--f-display)}
+svg .bar{fill:var(--accent)}
+svg .bar2{fill:var(--dis)}
+svg .grid{stroke:var(--line); stroke-width:1}
+svg .cap{fill:var(--muted); font:500 10px var(--f-mono)}
+
+/* steps (outbreak) */
+.stepper{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap:.4rem; counter-reset:st; padding:0; list-style:none}
+.stepper li{counter-increment:st; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:.55rem .6rem; font-family:var(--f-display); font-weight:600; font-size:.88rem; line-height:1.3; display:grid; gap:.2rem}
+.stepper li::before{content:"Step " counter(st); font:500 .7rem var(--f-mono); color:var(--accent); letter-spacing:.05em; text-transform:uppercase}
+.stepper a{color:var(--ink); text-decoration:none}
+.stepper a:hover{color:var(--accent)}
+.stephead{display:flex; gap:.7rem; align-items:baseline}
+.stephead .sn{font-family:var(--f-mono); font-size:.8rem; color:var(--bg); background:var(--accent); border-radius:4px; padding:.05rem .45rem; flex:none}
+
+/* practice */
+.qs{display:grid; gap:.7rem}
+.qq{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.85rem 1rem; display:grid; gap:.5rem; min-width:0}
+.qq .qh{display:flex; gap:.6rem; align-items:baseline}
+.qq .qid{font-family:var(--f-mono); font-size:.74rem; color:var(--accent); background:var(--accent-soft); padding:.05rem .45rem; border-radius:4px; flex:none}
+.qq .qsrc{font-family:var(--f-mono); font-size:.7rem; color:var(--muted); margin-left:auto; flex:none}
+.qq details{border-top:1px solid var(--line); padding-top:.5rem}
+.qq summary{cursor:pointer; font-family:var(--f-display); font-weight:600; font-size:.9rem; color:var(--accent); list-style:none}
+.qq summary::-webkit-details-marker{display:none}
+.qq summary::before{content:"+ "; font-family:var(--f-mono)}
+.qq details[open] summary::before{content:"− "}
+.ans{display:grid; gap:.4rem; margin-top:.5rem; font-size:.95rem}
+.ans .a{font-family:var(--f-display); font-weight:700}
+.ans ol{padding-left:1.3rem; display:grid; gap:.25rem}
+.ans ol li::marker{font-family:var(--f-mono); color:var(--muted)}
+.tools{display:flex; flex-wrap:wrap; gap:.5rem}
+/* multiple-choice quiz */
+:root{--good:#1C7A4A; --good-soft:#E3F4EA; --bad:#C2332B; --bad-soft:#FCE6E4}
+.scorebar{position:sticky; top:calc(env(safe-area-inset-top, 0px) + 3.4rem); z-index:4; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:.6rem .9rem; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.4rem 1rem}
+.score{display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap}
+.score b{font-family:var(--f-display); font-size:1.3rem; font-variant-numeric:tabular-nums}
+.score .left{font-family:var(--f-mono); font-size:.78rem; color:var(--muted)}
+.meter{height:8px; border-radius:4px; background:var(--accent-soft); overflow:hidden; min-width:0}
+.meter i{display:block; height:100%; width:0; background:var(--accent); transition:width .25s}
+@media (max-width:520px){.scorebar{grid-template-columns:1fr auto}.meter{grid-column:1 / -1; grid-row:2}}
+.opts-mc{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:.45rem}
+.opt{display:flex; gap:.6rem; align-items:flex-start; text-align:left; font:inherit; font-size:.95rem; line-height:1.4; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:8px; padding:.55rem .7rem; cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent); background:var(--accent-soft)}
+.opt:disabled{cursor:default; opacity:.6}
+.opt .ltr{font-family:var(--f-mono); font-size:.78rem; font-weight:500; color:var(--accent); border:1px solid currentColor; border-radius:4px; padding:0 .35rem; flex:none; margin-top:.1rem}
+.opt.right{opacity:1; border-color:var(--good); background:var(--good-soft)}
+.opt.right .ltr{color:var(--good)}
+.opt.wrong{opacity:1; border-color:var(--bad); background:var(--bad-soft)}
+.opt.wrong .ltr{color:var(--bad)}
+.fb{border-radius:6px; padding:.55rem .75rem; display:grid; gap:.3rem; font-size:.94rem}
+.fb.good{background:var(--good-soft)} .fb.bad{background:var(--bad-soft)}
+.fb .verdict{font-family:var(--f-display); font-weight:700}
+.fb.good .verdict{color:var(--good)} .fb.bad .verdict{color:var(--bad)}
+.fb .expl ol{padding-left:1.3rem; display:grid; gap:.2rem}
+.fb .expl p{margin-top:.25rem}
+.finalmsg{font-family:var(--f-display); font-weight:700; font-size:1.1rem; background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:8px; padding:.8rem 1rem}
+.foot{margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; display:grid; gap:.3rem}
+</style>
+
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Leira Reviewer · MTY1104 · BIOEPI · Weeks 14–16 · 1st Semester A.Y. 2026–2027</p>
+  <h1>Study Designs, Surveillance &amp; Outbreaks</h1>
+  <p class="lede">A reviewer for the four lectures: observational designs for generating hypotheses, cohort and case-control studies, experimental designs, and surveillance with outbreak investigation. Every idea comes with the reason behind it. The practice section at the end has questions you can check yourself with.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--expo)"></i>Exposure / risk factor</span>
+    <span><i class="sw" style="background:var(--dis)"></i>Disease / outcome</span>
+    <span><i class="sw" style="background:var(--accent)"></i>Direction of the study</span>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="navlinks">
+  <a href="#map">Design map</a>
+  <a href="#w14"><small>W14</small>Generating hypotheses</a>
+  <a href="#w15a"><small>W15</small>Cohort &amp; case-control</a>
+  <a href="#w15b"><small>W15</small>Experimental</a>
+  <a href="#w16"><small>W16</small>Surveillance &amp; outbreaks</a>
+  <a href="#practice">Practice</a>
+</div></nav>
+
+<!-- ================= MAP ================= -->
+<section class="unit" id="map">
+  <div class="unit-head">
+    <span class="no">Start here</span>
+    <h2>The map of study designs</h2>
+    <p>Every design in these lectures sits somewhere on this tree. Learn the tree first, then each section fills in one branch.</p>
+  </div>
+
+  <div class="block">
+    <div class="map"><div class="tree">
+      <div class="row" style="grid-template-columns:1fr"><span class="node root" style="justify-self:center; min-width:220px">Epidemiologic studies</span></div>
+      <div class="row" style="grid-template-columns:5fr 1fr">
+        <span class="node obs">Observational<small>investigator only watches; does not assign exposure</small></span>
+        <span class="node exp">Experimental<small>investigator assigns</small></span>
+      </div>
+      <div class="row" style="grid-template-columns:repeat(6, 1fr)">
+        <a class="node" href="#qual">Qualitative<small>interviews, focus groups</small></a>
+        <a class="node" href="#xs">Cross-sectional<small>prevalence survey</small></a>
+        <a class="node" href="#eco">Ecological<small>cross-sectional or longitudinal</small></a>
+        <a class="node" href="#cc">Case-control<small>start from disease</small></a>
+        <a class="node" href="#cohort">Cohort<small>start from exposure</small></a>
+        <a class="node" href="#rct">RCT<small>clinical or field / community</small></a>
+      </div>
+      <div class="row" style="grid-template-columns:3fr 3fr">
+        <span class="brace gen">Hypothesis-generating · distribution of disease</span>
+        <span class="brace test">Hypothesis-generating OR testing · cause of disease</span>
+      </div>
+      <div class="strength">Increasing strength of epidemiologic evidence</div>
+    </div></div>
+    <p class="why"><b>Why</b>The further right a design sits, the better it can show that the exposure came <i>before</i> the disease and that the groups being compared were fair. Those two things are what you need to claim cause. That is why an RCT gives the strongest evidence and a cross-sectional or ecological study the weakest.</p>
+  </div>
+
+  <div class="block">
+    <h3>Three ways to classify a design <small>Week 15 · Types of study designs</small></h3>
+    <div class="tbl"><table>
+      <thead><tr><th>By objective</th><th>By temporal sequence</th><th>By manipulation of variables</th></tr></thead>
+      <tbody><tr>
+        <td><b>Descriptive</b>: case report, case series, ecologic studies<br><b>Analytical</b>: case-control, experimental studies</td>
+        <td><b>Longitudinal</b>: prospective, retrospective<br><b>Cross-sectional</b>: one point in time</td>
+        <td><b>Experimental</b>: clinical trial, community trial<br><b>Observational</b>: cross-sectional, case-control, cohort</td>
+      </tr></tbody>
+    </table></div>
+    <p class="why"><b>Why</b>One study gets a label from each column. A cohort study is <i>analytic</i> (it tests a relationship), <i>longitudinal</i> (it follows people over time) and <i>observational</i> (nobody assigned the exposure). Exam questions often ask for exactly this kind of three-part label.</p>
+  </div>
+
+  <div class="block" id="finder-wrap">
+    <h3>Design finder <small>answer the questions to name the design</small></h3>
+    <div class="finder" id="finder" aria-live="polite"></div>
+    <p class="prose" style="color:var(--muted); font-size:.92rem">Use it on any case scenario: read the scenario, then answer each question the way the scenario describes the study.</p>
+  </div>
+
+  <div class="block">
+    <h3>Where the investigator stands <small>the timing picture behind every design</small></h3>
+    <div class="tlgrid">
+      <figure class="tl" style="margin:0">
+        <h4>Cross-sectional</h4>
+        <svg viewBox="0 0 320 120" role="img" aria-label="Exposure and disease both measured in the present; arrow goes both ways with a question mark">
+          <line class="axis" x1="10" y1="96" x2="310" y2="96"/>
+          <text class="tick" x="45" y="113" text-anchor="middle">PAST</text><text class="tick" x="160" y="113" text-anchor="middle">PRESENT</text><text class="tick" x="275" y="113" text-anchor="middle">FUTURE</text>
+          <rect class="eb" x="100" y="18" width="50" height="26" rx="4"/><text class="et" x="125" y="36" text-anchor="middle">E</text>
+          <rect class="db" x="170" y="18" width="50" height="26" rx="4"/><text class="dt" x="195" y="36" text-anchor="middle">D</text>
+          <text class="q" x="160" y="68" text-anchor="middle">?</text>
+          <path class="you" d="M160 78 l-5 10 h10 z"/>
+        </svg>
+        <p>E and D are measured at the same moment, so you cannot tell which came first.</p>
+      </figure>
+      <figure class="tl" style="margin:0">
+        <h4>Prospective cohort</h4>
+        <svg viewBox="0 0 320 120" role="img" aria-label="Exposure measured in the present, disease measured in the future; arrow points forward">
+          <line class="axis" x1="10" y1="96" x2="310" y2="96"/>
+          <text class="tick" x="45" y="113" text-anchor="middle">PAST</text><text class="tick" x="160" y="113" text-anchor="middle">PRESENT</text><text class="tick" x="275" y="113" text-anchor="middle">FUTURE</text>
+          <rect class="eb" x="135" y="18" width="50" height="26" rx="4"/><text class="et" x="160" y="36" text-anchor="middle">E</text>
+          <rect class="db" x="250" y="18" width="50" height="26" rx="4"/><text class="dt" x="275" y="36" text-anchor="middle">D?</text>
+          <path class="arr" d="M188 31 H240"/><path class="arrh" d="M246 31 l-9 -5 v10 z"/>
+          <text class="lbl" x="216" y="62" text-anchor="middle">follow forward</text>
+          <path class="you" d="M160 78 l-5 10 h10 z"/>
+        </svg>
+        <p>Start now with exposed and unexposed people who are free of disease, then wait to see who gets sick.</p>
+      </figure>
+      <figure class="tl" style="margin:0">
+        <h4>Retrospective cohort</h4>
+        <svg viewBox="0 0 320 120" role="img" aria-label="Exposure from past records, disease measured up to the present; arrow points forward">
+          <line class="axis" x1="10" y1="96" x2="310" y2="96"/>
+          <text class="tick" x="45" y="113" text-anchor="middle">PAST</text><text class="tick" x="160" y="113" text-anchor="middle">PRESENT</text><text class="tick" x="275" y="113" text-anchor="middle">FUTURE</text>
+          <rect class="eb" x="20" y="18" width="50" height="26" rx="4"/><text class="et" x="45" y="36" text-anchor="middle">E</text>
+          <rect class="db" x="135" y="18" width="50" height="26" rx="4"/><text class="dt" x="160" y="36" text-anchor="middle">D?</text>
+          <path class="arr" d="M73 31 H125"/><path class="arrh" d="M131 31 l-9 -5 v10 z"/>
+          <text class="lbl" x="100" y="62" text-anchor="middle">records, followed to now</text>
+          <path class="you" d="M160 78 l-5 10 h10 z"/>
+        </svg>
+        <p>Still exposure → disease, but the exposure comes from old records, so there is no waiting.</p>
+      </figure>
+      <figure class="tl" style="margin:0">
+        <h4>Case-control</h4>
+        <svg viewBox="0 0 320 120" role="img" aria-label="Disease known in the present, exposure asked about from the past; arrow points backward">
+          <line class="axis" x1="10" y1="96" x2="310" y2="96"/>
+          <text class="tick" x="45" y="113" text-anchor="middle">PAST</text><text class="tick" x="160" y="113" text-anchor="middle">PRESENT</text><text class="tick" x="275" y="113" text-anchor="middle">FUTURE</text>
+          <rect class="eb" x="20" y="18" width="50" height="26" rx="4"/><text class="et" x="45" y="36" text-anchor="middle">E?</text>
+          <rect class="db" x="135" y="18" width="50" height="26" rx="4"/><text class="dt" x="160" y="36" text-anchor="middle">D</text>
+          <path class="arr" d="M132 31 H80"/><path class="arrh" d="M74 31 l9 -5 v10 z"/>
+          <text class="lbl" x="100" y="62" text-anchor="middle">look back</text>
+          <path class="you" d="M160 78 l-5 10 h10 z"/>
+        </svg>
+        <p>Start with people who already have the disease (cases) and people who don't (controls), then ask about past exposure.</p>
+      </figure>
+    </div>
+    <p class="why"><b>Why</b>The triangle marks the present, when the investigator starts. The question mark shows what the study is trying to find out. In a cohort the unknown is the <span class="dx">disease</span>. In a case-control study the unknown is the <span class="ex">exposure</span>. That one difference explains most of their pros and cons.</p>
+  </div>
+
+  <div class="block">
+    <h3>All designs at a glance <small>Week 14 · advantages and disadvantages</small></h3>
+    <div class="tbl wide"><table>
+      <thead><tr><th>Design</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+      <tbody>
+        <tr><th>Qualitative research</th><td><ul><li>Generates hypotheses and explores issues in participants' own language, without the investigator's bias</li></ul></td><td><ul><li>Cannot test hypotheses</li><li>Can explore only what is presented or stated</li><li>Potential for bias</li></ul></td></tr>
+        <tr><th>Cross-sectional surveys</th><td><ul><li>Fairly quick and easy</li><li>Useful for hypothesis generation</li></ul></td><td><ul><li>No evidence of a temporal relationship between risk factor and disease</li><li>Subject to late-look bias</li><li>Not good for hypothesis testing</li></ul></td></tr>
+        <tr><th>Ecologic studies</th><td><ul><li>Fairly quick and easy</li><li>Useful for hypothesis generation</li></ul></td><td><ul><li>No causal conclusions: data are not linked to individual persons</li><li>Subject to ecologic fallacy</li><li>Not good for hypothesis testing</li></ul></td></tr>
+        <tr><th>Cohort studies</th><td><ul><li>Can be retrospective or prospective</li><li>Give a true (absolute) measure of risk</li><li>Can study many disease outcomes</li><li>Good for rare risk factors</li></ul></td><td><ul><li>Time-consuming and costly (especially prospective)</li><li>Can study only risk factors measured at the beginning</li><li>Can be used only for common diseases</li><li>Losses to follow-up</li></ul></td></tr>
+        <tr><th>Case-control studies</th><td><ul><li>Fairly quick and easy</li><li>Can study many risk factors</li><li>Good for rare diseases</li></ul></td><td><ul><li>Only a relative measure of risk (odds ratio)</li><li>Recall bias</li><li>Selecting controls may be difficult</li><li>Temporal relationship may be unclear</li><li>Only one disease outcome at a time</li></ul></td></tr>
+        <tr><th>Randomized controlled trials</th><td><ul><li>Gold standard for treatment (clinical trials) and preventive (field trials) interventions</li><li>Extensive control over the research process</li></ul></td><td><ul><li>Time-consuming and usually costly</li><li>Only interventions the investigator controls</li><li>Therapy changes and dropouts</li><li>Limited generalizability</li><li>Often unethical to perform at all</li></ul></td></tr>
+        <tr><th>Systematic reviews &amp; meta-analysis</th><td><ul><li>Less subjective than a literature review</li><li>More statistical power</li><li>Allow subgroup exploration</li><li>Quantitative estimates of effect</li></ul></td><td><ul><li>Pooling poor-quality studies does not improve their quality</li></ul></td></tr>
+        <tr><th>Cost-effectiveness analysis</th><td><ul><li>Clinically important</li></ul></td><td><ul><li>Costs and payments are hard to identify in many health systems</li></ul></td></tr>
+      </tbody>
+    </table></div>
+    <p class="why"><b>Why cohort vs case-control mirror each other</b>A cohort starts from exposure, so it is good for <i>rare exposures</i> and can follow <i>many outcomes</i>, but a rare disease would need a huge cohort to produce enough cases. A case-control study starts from disease, so it is good for <i>rare diseases</i> and can ask about <i>many exposures</i>, but it can look at only the one disease it picked its cases for.</p>
+  </div>
+</section>
+
+<!-- ================= WEEK 14 ================= -->
+<section class="unit" id="w14">
+  <div class="unit-head">
+    <span class="no">Week 14 · Chapter 5 · Lecture 1</span>
+    <h2>Observational designs for generating hypotheses</h2>
+    <p>Why research designs exist, how observational differs from experimental, and the four quick designs that suggest possible causes: qualitative studies, cross-sectional surveys, and the two kinds of ecological study.</p>
+  </div>
+
+  <div class="block">
+    <h3>Functions of research design</h3>
+    <p><b>Research</b> is the process of answering a question with appropriately collected data. The <b>research question</b> asks what variables to describe and what relationships may exist between them. It asks for one of three things:</p>
+    <div class="grid3">
+      <div class="card"><h4><span class="tag">Type 1</span>A quantity to estimate</h4><p>"What is the prevalence of hypertension among jeepney drivers?"</p></div>
+      <div class="card"><h4><span class="tag">Type 2</span>A characteristic to describe or compare</h4><p>"How does sleep duration differ between 1st- and 4th-year students?"</p></div>
+      <div class="card"><h4><span class="tag">Type 3</span>A relationship to establish</h4><p>"Does smoking cause lung cancer?"</p></div>
+    </div>
+    <p>The <b>research design</b> is the set of rules for collecting and arranging the data for analysis. A question like "What is the frequency of a disease in a certain place and time?" has a <i>descriptive</i> answer. A question like "What caused this disease?" needs two stages:</p>
+    <div class="grid2">
+      <div class="card key"><h4><span class="tag">Stage a</span>Hypothesis generation</h4><p>Make a list of possible causes and get initial evidence that supports one or more of them.</p></div>
+      <div class="card key"><h4><span class="tag">Stage b</span>Hypothesis testing</h4><p>Make predictions from a hypothesis, then examine <i>new</i> data to see if the predictions come true.</p></div>
+    </div>
+    <p class="why"><b>Why new data</b>If you test a hypothesis on the same data that suggested it, it will almost always "pass", because that is where the idea came from. Testing on fresh data is what makes the test fair. Some designs suit generating, some suit testing, and some can do either.</p>
+    <p>The basic job of most designs is to <b>describe the pattern of health problems accurately</b> or to <b>allow a fair, unbiased comparison</b> between a group with and a group without a risk factor, disease, or intervention. A good design should:</p>
+    <ol class="num">
+      <li><b>Enable a comparison</b> of a variable (e.g., disease frequency) between two or more groups at one point in time, or within one group before and after an exposure or intervention.</li>
+      <li><b>Quantify the comparison</b> in absolute terms (risk difference, rate difference) or relative terms (relative risk, odds ratio).</li>
+      <li><b>Show the temporal sequence</b>: when the risk factor and the disease occurred.</li>
+      <li><b>Minimize bias and confounding</b> and other problems that complicate interpretation.</li>
+    </ol>
+    <p class="why"><b>Why temporal sequence matters</b>A cause must come before its effect. If a design can't show that the exposure came first, the association could run backwards. For example, people with a disease might change their habits <i>because</i> they are sick.</p>
+  </div>
+
+  <div class="block">
+    <h3>Observational vs experimental</h3>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">1</span>Observational studies</h4><p>Investigators <b>observe</b> groups to learn about possible effects of a treatment or risk factor. Who ends up in the exposed or control group is <b>outside the investigator's control</b>. Can be descriptive or analytic.</p></div>
+      <div class="card"><h4><span class="tag">2</span>Experimental studies</h4><p>The investigator has <b>more control over assignment</b>, often placing participants into treatment and control groups (e.g., by randomization before any treatment starts).</p></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Descriptive observational</th><th>Analytic observational</th></tr></thead>
+      <tbody>
+        <tr><th>Hypotheses</th><td>None specified in advance</td><td>Specified in advance</td></tr>
+        <tr><th>Data</th><td>Preexisting data often used</td><td>New data often collected</td></tr>
+        <tr><th>Result</th><td>Associations may or may not be causal</td><td>Differences between groups are measured</td></tr>
+      </tbody>
+    </table></div>
+    <p class="why"><b>Why it matters who assigns</b>When people choose their own exposure (smoking, diet, job), the exposed group may differ from the unexposed in many other ways, such as age, income or other habits. Those differences can create a false association (confounding). When the investigator assigns exposure by chance, the groups start out alike.</p>
+  </div>
+
+  <div class="block" id="qual">
+    <h3>1 · Qualitative studies</h3>
+    <p class="prose">These use anthropologic techniques to hear the participants' own views. Investigators try to listen <b>without introducing their own bias</b>. The results are then reviewed for patterns, in a structured and sometimes quantitative form.</p>
+    <div class="grid2">
+      <div class="card"><h4>Techniques</h4><ol class="num"><li>Ethnographic observation</li><li>Open-ended semistructured interviews</li><li>Focus groups</li><li>Key informant interviews</li></ol></div>
+      <div class="card"><h4>Pros and cons</h4><p class="pro"><b>+</b> Generates hypotheses; explores issues in participants' own language</p><p class="con"><b>−</b> Cannot test hypotheses · explores only what is stated · potential for bias</p></div>
+    </div>
+    <p class="example"><b>Example</b>Quantitative: 60% of patients miss their scheduled appointments. Qualitative: interviews reveal they miss them because of transportation costs, work schedules, or fear of procedures.</p>
+    <p class="why"><b>Why both are needed</b>Numbers tell you <i>how much</i> or <i>how often</i>. Interviews tell you <i>why</i>. The two approaches are complementary: qualitative work explains quantitative findings and suggests what to measure next.</p>
+  </div>
+
+  <div class="block" id="xs">
+    <h3>2 · Cross-sectional surveys <small>AKA prevalence survey</small></h3>
+    <p class="prose">A survey of a population at a <b>single point in time</b> or over a very short period. It can be done by trained interviewers at home, by telephone, or by mailed, emailed or web-based questionnaires. It <b>can identify associations but cannot reliably establish causation</b>.</p>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">Advantages</span>Good for</h4><ul class="bul"><li><b>Prevalence</b> of risk factors and of existing (prevalent) cases in a defined population: the <b>burden of disease</b></li><li><b>Current health status</b> and planning health services, including setting priorities for disease control: <b>baseline data</b></li><li>Fairly quick and easy; useful for hypothesis generation</li></ul></div>
+      <div class="card"><h4><span class="tag">Disadvantages</span>Weak at</h4><ul class="bul"><li>Exposure and disease are collected <b>simultaneously</b>, so the <b>temporal relationship</b> of cause and effect is unclear (E ⇄ O ?)</li><li>Biased toward <b>longer-lasting, milder</b> (indolent) cases</li><li>Rapidly fatal, severe cases are less likely to be found</li><li>Not good for hypothesis testing</li></ul></div>
+    </div>
+    <div class="card key">
+      <h4>Neyman bias = late-look bias (= length bias in screening)</h4>
+      <p>A survey counts only the people who <i>have</i> the disease on the day you look. People with a severe, fast disease have already died or recovered, so they are missing. People with a mild, slow disease are still around to be counted. The survey therefore makes the disease look milder than it is.</p>
+      <p>In <b>screening programs</b> the same effect is called <b>length bias</b>. Screening tends to find less aggressive illnesses, because slow diseases stay in the detectable stage longer.</p>
+    </div>
+    <p class="why"><b>Why "prevalence" survey</b>Prevalence is everyone who has the disease right now, both old and new cases. A snapshot can count that. Incidence means <i>new</i> cases over a period, and a snapshot can't measure it because it doesn't follow anyone over time.</p>
+  </div>
+
+  <div class="block" id="eco">
+    <h3>3 · Cross-sectional ecological studies</h3>
+    <p class="prose">The <b>unit of analysis is a population</b>, not an individual. They relate how often a characteristic (e.g., smoking) and an outcome (e.g., lung cancer) occur <b>in the same geographic area</b>. They are useful for suggesting hypotheses, but <b>causal conclusions cannot be drawn</b>.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Characteristic</th><th>Cross-sectional study (individual)</th><th>Cross-sectional ecological study</th></tr></thead>
+      <tbody>
+        <tr><th>Unit of analysis</th><td>Individual people</td><td>Entire populations or groups</td></tr>
+        <tr><th>Data collected</th><td>Each person's exposure and disease status</td><td>Aggregate exposure and disease data</td></tr>
+        <tr><th>Time</th><td>One point or period</td><td>One point or period</td></tr>
+        <tr><th>Comparison</th><td>Individuals within a population</td><td>Different populations or groups</td></tr>
+        <tr><th>Association</th><td>Individual-level</td><td>Population-level</td></tr>
+        <tr><th>Main limitation</th><td>Usually cannot establish temporality</td><td>Ecological fallacy; cannot infer individual-level associations</td></tr>
+      </tbody>
+    </table></div>
+    <div class="two">
+      <div class="card"><h4><span class="tag">Individual-level data</span>"Do you smoke? Do you have lung cancer?"</h4>
+        <div class="tbl"><table><thead><tr><th>Participant</th><th>Smoking</th><th>Lung cancer</th></tr></thead><tbody><tr><td>1</td><td>Smoker</td><td>Yes</td></tr><tr><td>2</td><td>Nonsmoker</td><td>No</td></tr><tr><td>3</td><td>Smoker</td><td>No</td></tr><tr><td>4</td><td>Nonsmoker</td><td>Yes</td></tr></tbody></table></div>
+        <p>You can compare lung cancer between smokers and nonsmokers.</p></div>
+      <div class="card"><h4><span class="tag">Population-level data</span>One row per city</h4>
+        <div class="tbl"><table><thead><tr><th>City</th><th>Smoking prevalence</th><th>Lung cancer per 100,000</th></tr></thead><tbody><tr><td>Manila</td><td>30%</td><td>60</td></tr><tr><td>Quezon City</td><td>20%</td><td>40</td></tr><tr><td>Pasig</td><td>10%</td><td>20</td></tr></tbody></table></div>
+        <p>You can only compare cities. You don't know whether the people with cancer are the ones who smoke.</p></div>
+    </div>
+    <div class="card key">
+      <h4>Ecological fallacy</h4>
+      <p>An ecological study gives <b>no information</b> on whether the people who were exposed are the same people who got the disease, whether exposure or disease came first, or whether something else explains the link.</p>
+    </div>
+    <p class="why"><b>Why it's a fallacy</b>In the city table, Manila has the most smoking and the most lung cancer. But maybe in Manila the cancers are mostly in nonsmokers exposed to something else, like air pollution. Group averages can't tell you that. Concluding something about <i>individuals</i> from <i>group</i> data is the mistake.</p>
+  </div>
+
+  <div class="block" id="eco-long">
+    <h3>4 · Longitudinal ecological studies</h3>
+    <p class="prose">These use <b>ongoing surveillance</b> or frequently repeated cross-sectional surveys to measure <b>trends in disease rates over many years</b> in a defined population. Epidemiologists compare those trends with other changes in society, such as a new law, a vaccine program or a new food habit, to judge their impact. Important causal associations have been suggested this way.</p>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">Cross-sectional</span>Different groups, same time</h4><p>Group 1, Group 2 and Group 3 are compared at one moment.</p></div>
+      <div class="card"><h4><span class="tag">Longitudinal</span>Same group, over time</h4><p>Group 1 at Time 1 → Time 2 → Time 3.</p></div>
+    </div>
+    <p class="why"><b>Why longitudinal is a step up</b>Following the same population over time lets you see whether a change in exposure came <i>before</i> a change in disease rates. It is still population-level, though, so the ecological fallacy still applies.</p>
+  </div>
+</section>
+
+<!-- ================= WEEK 15A ================= -->
+<section class="unit" id="w15a">
+  <div class="unit-head">
+    <span class="no">Week 15 · Chapter 5 · Lecture 2</span>
+    <h2>Cohort, case-control &amp; nested case-control</h2>
+    <p>The two main analytic observational designs, which can generate <i>or</i> test hypotheses, and the 2×2 table each one uses.</p>
+  </div>
+
+  <div class="block" id="cohort">
+    <h3>Cohort studies <small>Exposure → Disease</small></h3>
+    <dl class="kv">
+      <dt>Classification</dt><dd>Analytic, observational, longitudinal</dd>
+      <dt>Objective</dt><dd>Show that the probability of disease is <b>greater in the exposed</b> group than in the unexposed group</dd>
+      <dt>Population</dt><dd>2 groups, both <b>free of the disease</b> at the start: <span class="ex">exposed</span> and <span class="ex">unexposed</span></dd>
+      <dt>Used to</dt><dd>(1) identify possible causes of disease; (2) quantify the sensitivity and specificity of screening, diagnostic or laboratory tests</dd>
+    </dl>
+    <p class="prose">A <b>cohort</b> is a clearly identified group of people to be studied. Groups are <b>defined by exposure</b> and <b>followed for outcomes</b>, to see who develops the disease and whether the risk factor predicts it.</p>
+    <p class="why"><b>Why everyone must start disease-free</b>The study measures <i>new</i> cases (incidence). If someone already had the disease at the start, you couldn't say the exposure came first.</p>
+
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">Type 1</span>Prospective (longitudinal) cohort</h4>
+        <p>Assemble cohorts <b>in the present</b>, collect baseline data on current risk factors, then collect outcome data <b>in the future</b>, sometimes for many years.</p>
+        <p class="pro"><b>+</b> Investigator can control and standardize data collection and check outcome events · estimates are <b>true (absolute) risks</b> · can look at <b>multiple effects of one exposure</b></p>
+        <p class="con"><b>−</b> Only risk factors defined at the start can be used · higher cost · dropouts (loss to follow-up) · long wait if the latency between exposure and outcome is long</p></div>
+      <div class="card"><h4><span class="tag">Type 2</span>Retrospective cohort</h4>
+        <p>Use <b>historical data</b> to define a risk group from past exposures, then follow members <b>up to the present</b> to see what outcomes have occurred. Cuts the time and cost of a prospective cohort.</p>
+        <p class="pro"><b>+</b> Same advantages as a prospective cohort</p>
+        <p class="con"><b>−</b> Can't monitor and control how the data were collected, because the records already exist</p></div>
+    </div>
+    <p class="why"><b>Why "retrospective" is still a cohort</b>What makes a cohort is the direction of logic: you <i>group by exposure</i> and then <i>look for disease</i>. A retrospective cohort just does that on old records. A case-control study is the reverse: it groups by disease and looks for exposure.</p>
+  </div>
+
+  <div class="block" id="cc">
+    <h3>Case-control studies <small>Exposure ← Disease</small></h3>
+    <dl class="kv">
+      <dt>Classification</dt><dd>Analytic, observational, retrospective</dd>
+      <dt>Objective</dt><dd>Show that the probability of <b>exposure is greater</b> in the group with the disease than in the group without it</dd>
+      <dt>Population</dt><dd>2 groups: <span class="dx">cases</span> (with the disease) and <span class="dx">controls</span> (without the disease)</dd>
+      <dt>Used to</dt><dd>(1) identify risk, protective or prognostic factors; (2) describe the natural history of a disease; (3) predict the number of new cases in a population over time</dd>
+    </dl>
+    <p class="prose">The investigator selects cases and controls <b>by outcome</b>, then compares how often each group was <b>exposed in the past</b> to possible risk factors. It estimates the <b>odds ratio</b>.</p>
+    <div class="grid2">
+      <div class="card"><h4>Pros and cons</h4>
+        <p class="pro"><b>+</b> Quick · inexpensive · best when the disease is <b>rare (prevalence &lt; 1%)</b></p>
+        <p class="con"><b>−</b> <b>Recall bias</b> · temporal relationship may be hard to establish · information on risk factors and confounders may not be available</p></div>
+      <div class="card"><h4>Where cases and controls come from</h4>
+        <p><b>Cases:</b> cohort studies, hospitals, population disease registries, occupational groups, insurance companies</p>
+        <p><b>Controls:</b> probability samples of the source population that gave rise to the cases; patients from the same institution with <i>unrelated</i> conditions; neighbors; friends, associates, siblings</p></div>
+    </div>
+    <p class="why"><b>Why recall bias</b>Cases have been thinking hard about what might have made them sick, so they remember past exposures more thoroughly than healthy controls do. That makes exposure look more common in cases even when it isn't.</p>
+    <p class="why"><b>Why it suits rare diseases</b>If a disease affects 1 in 10,000 people, a cohort would need hundreds of thousands of people to get enough cases. A case-control study simply finds the cases that already exist, for example in a hospital or registry.</p>
+    <p class="why"><b>Why controls must come from the same source population</b>Controls stand in for "what exposure looks like in people who could have become cases". If they come from a different kind of population, any difference in exposure might be due to the population, not the disease.</p>
+  </div>
+
+  <div class="block" id="twobytwo">
+    <h3>The 2×2 table and its measures</h3>
+    <p class="prose">Both designs put their data in the same 2×2 table with cells <b>a, b, c, d</b>. The difference is which totals are fixed by the design.</p>
+    <div class="two">
+      <div class="card">
+        <h4><span class="tag">Cohort</span>Rows are fixed (n₁ exposed, n₂ unexposed)</h4>
+        <div style="overflow-x:auto"><table class="tt">
+          <tr><td class="blank"></td><th class="hd">Disease +</th><th class="hd">Disease −</th><th class="tot">Total</th></tr>
+          <tr><th class="hx">Exposed</th><td class="cell">a</td><td class="cell">b</td><td class="tot">n₁ = a+b</td></tr>
+          <tr><th class="hx">Unexposed</th><td class="cell">c</td><td class="cell">d</td><td class="tot">n₂ = c+d</td></tr>
+        </table></div>
+        <div class="formula">Risk (exposed) = a / (a+b)<br>Risk (unexposed) = c / (c+d)</div>
+        <div class="formula">Relative risk RR = <span class="frac"><span>a / (a+b)</span><span>c / (c+d)</span></span></div>
+        <div class="formula">Risk difference = a/(a+b) − c/(c+d)</div>
+      </div>
+      <div class="card">
+        <h4><span class="tag">Case-control</span>Columns are fixed (m₁ cases, m₂ controls)</h4>
+        <div style="overflow-x:auto"><table class="tt">
+          <tr><td class="blank"></td><th class="hd">Cases</th><th class="hd">Controls</th></tr>
+          <tr><th class="hx">Exposed</th><td class="cell">a</td><td class="cell">b</td></tr>
+          <tr><th class="hx">Unexposed</th><td class="cell">c</td><td class="cell">d</td></tr>
+          <tr><th class="tot">Total</th><td class="tot">m₁</td><td class="tot">m₂</td></tr>
+        </table></div>
+        <div class="formula">Odds ratio OR = <span class="frac"><span>a × d</span><span>b × c</span></span> = <span class="frac"><span>a / c</span><span>b / d</span></span></div>
+        <p style="font-size:.92rem">a/c = odds of exposure among cases · b/d = odds of exposure among controls</p>
+      </div>
+    </div>
+    <p class="why"><b>Why a case-control study can't give risk</b>The investigator chose how many cases and controls to take, for example 100 and 100. So the share of people with the disease in the table is set by the investigator, not by nature, and a/(a+b) means nothing. What <i>is</i> real is the odds of exposure within each column, so you compare those. That is the odds ratio. A cohort lets nature decide who gets sick, so a/(a+b) is a true risk. That is why only cohorts give absolute risk.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>RR or OR value</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><th>= 1</th><td>No association: exposure doesn't change risk or odds</td></tr>
+        <tr><th>&gt; 1</th><td>Exposure is a <b>risk factor</b> (more disease with exposure)</td></tr>
+        <tr><th>&lt; 1</th><td>Exposure is <b>protective</b> (less disease with exposure)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="example"><b>Slide example</b>A case-control study of smoking and lung cancer, with 100 cases and 100 controls, found OR = 4.5. Meaning: <b>smokers have 4.5 times the odds of having lung cancer compared with non-smokers.</b> Say "odds", not "risk", because the design can't measure risk.</p>
+  </div>
+
+  <div class="block" id="nested">
+    <h3>Nested case-control studies</h3>
+    <ol class="num">
+      <li>A <b>cohort</b> of participants is assembled. Initial data, and often serum, urine or other specimens, are collected through interviews, physical exams, etc.</li>
+      <li>Participants are <b>followed</b> to see who develops the outcome.</li>
+      <li>Those who develop the condition become the <span class="dx">cases</span>. A subgroup of those who don't becomes the <span class="dx">controls</span>. This case-control study is "nested" inside the cohort.</li>
+    </ol>
+    <div class="card key"><h4>Case-cohort study</h4><p>Also begins with a cohort, but the <b>controls are identified before any cases develop</b>.</p></div>
+    <p class="why"><b>Why nest it</b>Stored specimens can be expensive to test. Instead of testing everyone in the cohort, you test only the cases and a sample of controls. And because the exposure data and specimens were collected <i>before</i> anyone got sick, there is no recall bias and the time order is clear.</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Cohort</th><th>Case-control</th><th>Nested case-control</th></tr></thead>
+      <tbody>
+        <tr><th>Groups chosen by</th><td>Exposure</td><td>Disease</td><td>Disease, inside a cohort</td></tr>
+        <tr><th>Direction</th><td>E → D</td><td>E ← D</td><td>E collected first, cases found later</td></tr>
+        <tr><th>Measure</th><td>Risk, RR, risk difference</td><td>Odds ratio</td><td>Odds ratio</td></tr>
+        <tr><th>Best for</th><td>Rare exposures, many outcomes</td><td>Rare diseases, many exposures</td><td>Costly tests on stored specimens</td></tr>
+        <tr><th>Main weakness</th><td>Time, cost, loss to follow-up</td><td>Recall bias, choice of controls</td><td>Needs an existing cohort</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================= WEEK 15B ================= -->
+<section class="unit" id="w15b">
+  <div class="unit-head">
+    <span class="no">Week 15 · Chapter 5 · Lecture 3 (asynchronous)</span>
+    <h2>Experimental designs for testing hypotheses</h2>
+    <p>The investigator assigns the intervention. This section covers the characteristics of experiments, how they are classified, RCTs with individuals or clusters, clinical vs field trials, and the steps of a randomized blinded trial.</p>
+  </div>
+
+  <div class="block">
+    <h3>What makes a study experimental</h3>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">Observational</span>Researcher observes</h4><p>Existing exposures and outcomes, without deliberately assigning an intervention. Designs: descriptive or analytical (cross-sectional, cohort, ecological).</p></div>
+      <div class="card"><h4><span class="tag">Experimental</span>Researcher assigns</h4><p>Deliberately introduces or assigns an intervention and evaluates its effect. Designs: randomized controlled trials, field trials, community intervention trials.</p></div>
+    </div>
+    <ul class="bul">
+      <li>Examines the relationship between predictor and outcome variables; subjects are followed over time.</li>
+      <li>The researcher administers or withholds a factor (assigns, adds or removes variables) to see how the dependent variable is affected.</li>
+      <li>Three variables: <b>independent</b> (what you assign), <b>dependent</b> (the outcome) and <b>extraneous or confounding</b> (everything else that could affect the outcome).</li>
+      <li>The <b>best design to control for confounding</b>; recommended for testing <b>treatment efficacy</b>.</li>
+      <li>Major advantage: <b>strength of causal inference</b>.</li>
+    </ul>
+    <div class="card key"><h4>5 characteristics of an experimental design</h4>
+      <ol class="num"><li>Analytic</li><li>Longitudinal</li><li>Manipulation of the independent variable</li><li>Randomization (random allocation)</li><li>Comparison group</li></ol></div>
+    <p class="why"><b>Why it gives the strongest causal evidence</b>Manipulation means the investigator, not the participant, decides who is exposed. Randomization makes the groups alike in everything else. Having a comparison group shows what would have happened without the intervention. With all three, the intervention is the only planned difference left.</p>
+    <p class="example"><b>Slide example</b>A study of silver nanoparticles (AgNP) asks: Is there a significant difference in antihyperglycemic activity among AgNP concentrations (25%, 50%, 75%, 100%)? Between AgNP and metformin? Which concentration works in vivo, and which is optimal? The concentrations are the manipulated independent variable, blood glucose is the dependent variable, and metformin is the comparison group.</p>
+  </div>
+
+  <div class="block">
+    <h3>Classification of experimental designs</h3>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">1 · By type of exposure</span>Therapeutic vs intervention / prophylactic</h4>
+        <p><b>Therapeutic:</b> participants already have the disease; tests the efficacy of a new drug.</p>
+        <p><b>Intervention / prophylactic:</b> a product added to an ongoing treatment plan, or a measure tested for how well it <i>prevents</i> disease.</p></div>
+      <div class="card"><h4><span class="tag">2 · By how the effect is compared</span>Between-group vs within-group</h4>
+        <p><b>Between-group:</b> two or more groups get different interventions, and outcomes are compared between them. <i>Group A gets a new antibiotic, Group B the standard one; recovery rates are compared.</i></p>
+        <p><b>Within-group:</b> a single group is measured <b>before and after</b>, so each person is their own control. <i>Blood pressure before and after a lifestyle program.</i></p></div>
+    </div>
+    <p class="why"><b>Why "own control" helps</b>In a within-group design, age, genes and habits are identical before and after, because it's the same person. That removes a lot of variation. The weakness is that anything else that changed over the same period (season, other news, simply being in a study) also shows up as an "effect".</p>
+    <h4>By unit of analysis <small style="font:400 .78rem var(--f-mono); color:var(--muted)">examples from the slides: Leptospira around the University Belt, Manila</small></h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Level</th><th>Unit analyzed</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><th>Individual</th><td>Each person, animal, sample or object</td><td>Each stagnant-water sample tested separately for <i>Leptospira</i></td></tr>
+        <tr><th>Group (cluster)</th><td>Groups, not individuals</td><td>Prevalence compared between flood-prone and non-flood-prone clusters of sites</td></tr>
+        <tr><th>Organizational</th><td>Organizations, companies, hospitals, institutions</td><td>Each university campus treated as one unit</td></tr>
+        <tr><th>Community</th><td>Communities, cities, regions, populations</td><td>Spatial distribution across barangays to find communities at higher risk</td></tr>
+        <tr><th>Multilevel (hierarchical)</th><td>More than one level at once</td><td>Samples (sample level) within sites (site level) within barangays (community level)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block" id="rct">
+    <h3>Randomized controlled trials: individual vs cluster</h3>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">Individual RCT</span>Each person is randomized</h4>
+        <p>An experiment in humans to evaluate the benefits of a therapy. The investigator assigns participants to treatment or control and keeps control of the intervention.</p>
+        <p><b>Why randomize?</b></p>
+        <ul class="bul"><li><b>Create comparable groups</b>, so the assigned treatment is the only planned difference</li><li><b>Balance prognostic factors</b>, both known and unknown (age, severity, …)</li><li><b>Strengthen causal evidence</b>, because the comparison is fair</li></ul>
+        <p><b>Setting:</b> hospitals or outpatient clinics, with strict eligibility criteria. These can limit <b>external validity</b> (generalizability).</p>
+        <p class="example"><b>Example</b>A new antihypertensive vs standard care: eligible patients are randomly assigned, then blood pressure is compared.</p></div>
+      <div class="card"><h4><span class="tag">Cluster RCT</span>Whole groups are randomized</h4>
+        <p>Intact groups such as schools, clinics, villages or barangays are randomized to the intervention or usual care.</p>
+        <p><b>When useful?</b></p>
+        <ul class="bul"><li><b>Group-level intervention</b>: the program is delivered to a whole school, village, workplace or clinic</li><li><b>Reduce contamination</b>: people in one setting share information, so randomizing individuals is impractical</li><li><b>Practical implementation</b>: easier to roll out to a whole group</li></ul>
+        <p><b>Key analysis point:</b> people in the same cluster are more alike than people in different clusters (<b>intra-cluster correlation</b>). Treating them as fully independent gives <b>overly precise</b> results.</p>
+        <p class="example"><b>Example</b>Barangays, not residents, are randomly assigned to a dengue-prevention education program or usual health education.</p></div>
+    </div>
+    <p class="why"><b>Why randomization balances unknown factors</b>You can match groups on age or sex by hand, but only for factors you know about. A coin flip doesn't know anyone's genes, diet or attitude. So with enough people, every factor, measured or not, ends up spread about evenly between the groups.</p>
+    <p class="why"><b>Why "contamination" matters</b>If neighbors in the same barangay are split between program and no program, the control neighbors will hear the dengue tips anyway. The groups become more alike and the program's effect looks smaller than it really is. Randomizing whole barangays keeps the groups separate.</p>
+  </div>
+
+  <div class="block">
+    <h3>Clinical trials vs field trials</h3>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Clinical trial</th><th>Field trial</th></tr></thead>
+      <tbody>
+        <tr><th>Setting</th><td>Health facilities</td><td>Outside clinical settings</td></tr>
+        <tr><th>Participants</th><td>Patients in hospitals or outpatient clinics</td><td>People living at home; mostly <b>preventive</b> trials</td></tr>
+        <tr><th>Inclusion / exclusion</th><td>More stringent</td><td>Less stringent</td></tr>
+        <tr><th>External validity</th><td>More problems; limited generalizability</td><td>Fewer problems; less limited generalizability</td></tr>
+        <tr><th>Randomization</th><td>By individuals</td><td>By groups (clusters)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="why"><b>Why strict criteria hurt generalizability</b>Strict criteria give a clean, uniform group, which makes the effect easier to see. But real patients are older, sicker and take other drugs, so the result may not apply to them. Field trials take people roughly as they are, so their results carry over better.</p>
+  </div>
+
+  <div class="block">
+    <h3>Steps in a randomized blinded trial</h3>
+    <ol class="num">
+      <li><b>Select the sample</b> (assemble the cohort): <b>inclusion criteria</b> are what a participant must have; <b>exclusion criteria</b> are what disqualifies them; plus the sampling design.</li>
+      <li><b>Measure baseline variables and randomize</b>: characterize the cohort and measure the outcome variable at the start.
+        <ul class="bul" style="margin-top:.3rem"><li><b>Dichotomous outcome</b> (yes/no): the outcome is not present at the start, and you count who develops it.</li><li><b>Continuous outcome</b> (e.g., blood pressure): you compare the <i>change</i> between measurements from one group to the other.</li></ul></li>
+      <li><b>Apply the interventions with blinding</b>: blinding keeps participants from knowing things that could taint results. Randomization handles confounders present <i>at</i> randomization. Blinding protects against <b>post-randomization confounding</b>, meaning unintended extra interventions during follow-up.</li>
+      <li><b>Choose the treatment and comparison</b>: pick the drug, dose or health-education procedure among promising options, favoring one that makes the results generalizable. The comparison group should get no active treatment, ideally an identical <b>placebo</b> (a substance with no physical effect) so blinding works.</li>
+      <li><b>Follow up the cohorts (assure compliance)</b>: monitor adherence. The intervention's effect is reduced to the degree that subjects fail to comply, and its credibility depends on how many finish the course.</li>
+      <li><b>Measure outcome variables</b> accurately and precisely. <b>Continuous</b> outcomes give more power with a smaller sample (compare means with a <b>t-test</b>). For <b>dichotomous</b> outcomes, power depends on the number of events (compare proportions with a <b>chi-square</b> test).</li>
+    </ol>
+    <p class="note"><b>Slide note</b>The slides label two steps "Applying interventions" (blinding, then choice of treatment and comparison group). They are shown above as steps 3 and 4.</p>
+    <p class="why"><b>Why blinding is needed even after randomization</b>Randomization makes the groups equal at the start. But if a patient knows they got the placebo, they might quietly take another remedy. And if a doctor knows who got the new drug, they might watch those patients more closely. Both create differences <i>after</i> randomization. Blinding stops that.</p>
+    <p class="why"><b>Why continuous outcomes need fewer people</b>A measured number like mmHg tells you <i>how much</i> each person changed, so every participant adds information. A yes/no outcome only adds information when someone actually has the event, so you need enough events, which usually means many more people.</p>
+    <div class="card">
+      <h4>Special types of randomized blinded designs</h4>
+      <p style="color:var(--muted); font-size:.88rem">The slides list the names only. The one-line explanations are standard definitions added here to help you remember them.</p>
+      <ul class="bul">
+        <li><b>Run-in design</b>: before randomization, everyone goes through a short trial period (often on placebo). Only those who adhere are randomized, which improves compliance.</li>
+        <li><b>Factorial design</b>: tests two or more interventions at once. For example, groups get A, B, both, or neither (a 2×2 design).</li>
+        <li><b>Randomization of matched pairs</b>: participants are paired on key traits (age, severity), and one of each pair is randomly given the treatment.</li>
+        <li><b>Pre-randomization</b>: participants are randomized <i>before</i> consent is asked, and consent is then sought for the assigned arm.</li>
+        <li><b>Group randomization</b>: whole groups are randomized (the cluster RCT above).</li>
+      </ul>
+    </div>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">Advantages</span>Experimental designs</h4><ul class="bul"><li>Evaluate new potential therapies or tests</li><li>The only test to diagnose some medical problems</li><li>Give better, stronger answers than observational studies</li></ul></div>
+      <div class="card"><h4><span class="tag">Disadvantages</span>Experimental designs</h4><ul class="bul"><li>Expensive</li><li>May be unethical or impossible (you can't assign a harmful exposure)</li><li>Don't produce immediate differences between exposed and unexposed groups</li><li>Impractical for some rare diseases, because subjects are unwilling to participate</li></ul></div>
+    </div>
+    <p class="why"><b>Why "unethical" keeps coming up</b>To test whether smoking causes cancer experimentally, you would have to assign people to smoke. You can only randomize an exposure you believe could help, or at least won't harm. That is why harmful exposures are studied with cohort and case-control designs instead.</p>
+  </div>
+</section>
+
+<!-- ================= WEEK 16 ================= -->
+<section class="unit" id="w16">
+  <div class="unit-head">
+    <span class="no">Week 16 · Chapter 3</span>
+    <h2>Epidemiologic surveillance &amp; outbreak investigation</h2>
+    <p>How the health system watches for disease, and the 7 steps to follow when an outbreak happens.</p>
+  </div>
+
+  <div class="block" id="surv">
+    <h3>Disease surveillance</h3>
+    <p class="prose"><b>Surveillance</b> is the entire process of <b>collecting, analyzing, interpreting and reporting</b> data on the incidence of death, diseases and injuries and the prevalence of certain conditions. It is considered the <b>foundation of disease control efforts</b>.</p>
+    <div class="grid3">
+      <div class="card"><h4><span class="tag">Local</span>CESU / MESU</h4><p>City and Municipal Epidemiology and Surveillance Units: monitor and report cases and manage outbreaks within their area.</p></div>
+      <div class="card"><h4><span class="tag">Regional</span>CHD → RESU</h4><p>Center for Health Development, through the Regional Epidemiology and Surveillance Units.</p></div>
+      <div class="card"><h4><span class="tag">National</span>DOH → Epidemiology Bureau</h4><p>The Department of Health, through the Epidemiology Bureau.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">Method A</span>Passive surveillance</h4>
+        <p>Providers, hospitals, clinics and labs <b>routinely report</b> cases to public health authorities. It relies on facilities to submit reports.</p>
+        <p class="pro"><b>+</b> Less expensive; common for routine monitoring</p>
+        <p class="con"><b>−</b> Some cases go unreported</p>
+        <p class="example"><b>Example</b>A physician diagnoses measles and calls the local health department to report it.</p></div>
+      <div class="card"><h4><span class="tag">Method B</span>Active surveillance</h4>
+        <p>Public health authorities <b>reach out</b> to hospitals, labs and providers through weekly calls, electronic messages or personal visits.</p>
+        <p class="pro"><b>+</b> More complete and timely data</p>
+        <p class="con"><b>−</b> More expensive and labor-intensive</p>
+        <p class="example"><b>Example</b>The Municipal Health Office sees dengue rising in a barangay and sends a team into the community to look for more cases instead of waiting for reports.</p></div>
+    </div>
+    <p class="why"><b>Why passive misses cases</b>Busy clinicians forget to report, or don't know a disease is reportable. And people who never visit a clinic are never counted. Active surveillance closes the gap by going out to look, but that costs staff time.</p>
+    <div class="card key"><h4>6 major functions of surveillance</h4>
+      <ol class="num"><li>Establish baseline data</li><li>Evaluate time trends</li><li>Identify and document outbreaks</li><li>Evaluate public health and disease interventions</li><li>Set disease control priorities</li><li>Study changing patterns of disease</li></ol></div>
+    <p class="why"><b>Why baseline comes first</b>You can only say there are "more cases than expected" if you know what "expected" is. Surveillance data from normal times give that expected level, and every other function depends on it.</p>
+  </div>
+
+  <div class="block" id="outbreak">
+    <h3>Outbreak vs epidemic</h3>
+    <div class="grid2">
+      <div class="card"><h4>Outbreak</h4><p>More cases than expected <b>in a given area or among a specific group</b> over a particular period. The Dictionary of Epidemiology defines it as an epidemic limited to a localized increase, e.g., a village, town or closed institution.</p></div>
+      <div class="card"><h4>Epidemic</h4><p>More cases than expected over a <b>larger area</b> than an outbreak. Some epidemiologists use it for larger numbers of people over a wide geographic area.</p></div>
+    </div>
+    <p class="prose"><b>Goal of an investigation:</b> discover and correct the recent changes so the balance can be restored and the epidemic controlled.</p>
+    <ol class="stepper">
+      <li><a href="#s1">Establish the diagnosis</a></li>
+      <li><a href="#s2">Establish the case definition</a></li>
+      <li><a href="#s3">Characterize by time, place, person</a></li>
+      <li><a href="#s4">Develop hypotheses</a></li>
+      <li><a href="#s5">Test hypotheses</a></li>
+      <li><a href="#s6">Initiate control measures</a></li>
+      <li><a href="#s7">Follow-up surveillance</a></li>
+    </ol>
+  </div>
+
+  <div class="block" id="s1">
+    <div class="stephead"><span class="sn">1</span><h3>Establish the diagnosis</h3></div>
+    <p class="prose">Before declaring an outbreak, confirm that the reported disease really is the suspected disease.</p>
+    <p class="example"><b>Slide example</b>A North Carolina health department got panicked calls about smallpox. The investigating physician found a typical case of <b>chickenpox</b> in a young child. The mother didn't speak English well, and neighbors heard "pox" and panicked. A correct diagnosis stopped the "outbreak".</p>
+    <p class="why"><b>Why this is step 1</b>Every later step builds on the diagnosis: the case definition, the lab tests, the control measures. If the diagnosis is wrong, all of that effort is wasted, or it causes panic for nothing.</p>
+  </div>
+
+  <div class="block" id="s2">
+    <div class="stephead"><span class="sn">2</span><h3>Establish the epidemiologic case definition</h3></div>
+    <p class="prose">A <b>case definition</b> is a list of specific criteria used to decide whether a person has the disease of concern. It sets <b>consistent criteria</b> and lets epidemiologists <b>compare findings</b> between different outbreak investigations.</p>
+    <div class="grid2">
+      <div class="card"><h4>Components</h4><ul class="bul"><li>Clinical criteria based on <b>simple, objective</b> measures</li><li>Restrictions by <b>time, place and person</b></li><li><b>Must not include the exposure or risk factor</b> being investigated</li></ul></div>
+      <div class="card"><h4>Classification of cases</h4>
+        <dl class="kv"><dt>Confirmed</dt><dd>Has <b>laboratory confirmation</b></dd><dt>Probable</dt><dd>Typical clinical features, <b>without</b> lab confirmation</dd><dt>Possible</dt><dd>(Suspected) <b>fewer</b> of the typical clinical features</dd></dl></div>
+    </div>
+    <p class="example"><b>Slide example</b>CDC case definition for eosinophilia-myalgia syndrome: total eosinophil count &gt; 1000 cells/μL; generalized myalgia severe enough to limit normal activities; exclusion of neoplastic or infectious conditions that could explain it.</p>
+    <p class="why"><b>Why the exposure must not be in the definition</b>Suppose you suspect a fiesta lechon and define a case as "diarrhea <i>after eating lechon</i>". Then every case ate lechon by definition, and lechon will look guilty no matter what. The exposure is what you are testing, so it can't be part of the rule for who counts as a case.</p>
+  </div>
+
+  <div class="block" id="s3">
+    <div class="stephead"><span class="sn">3</span><h3>Characterize the epidemic by time, place and person</h3></div>
+    <p class="prose">Use the case-definition criteria. <b>Don't start collecting data until the case definition is set</b>, because it decides what data you need to classify people as affected or unaffected.</p>
+    <div class="grid3">
+      <div class="card"><h4><span class="tag">A · Time</span>Epidemic time curve</h4><p>A histogram of cases by date of onset. <b>X-axis: units of time</b>. <b>Y-axis: number of cases</b>.</p></div>
+      <div class="card"><h4><span class="tag">B · Place</span>Spot map</h4><p>Marks the location of every case. The most famous was made in <b>1855 in London by John Snow</b>, whose map of cholera deaths pointed to the Broad Street pump.</p></div>
+      <div class="card"><h4><span class="tag">C · Person</span>Who got sick</h4><p>Age, gender, race, ethnicity, religion; source of water, milk and food; immunization status; type of work or schooling; travel and contact with other affected persons.</p></div>
+    </div>
+    <p class="why"><b>Why these three</b>Time shows when the exposure probably happened and whether spread is still going on. Place shows where the source is. Person shows who was at risk and what they had in common. Together they point to the hypothesis in step 4.</p>
+  </div>
+
+  <div class="block" id="s4">
+    <div class="stephead"><span class="sn">4</span><h3>Develop hypotheses: source, pattern of spread, mode of transmission</h3></div>
+    <dl class="kv">
+      <dt>Source</dt><dd>The person (the <b>index case</b>) or vehicle (e.g., food, water) that first brought the infection into the community</dd>
+      <dt>Pattern of spread</dt><dd>How the infection gets from the source to the people infected (see the curves below)</dd>
+      <dt>Mode of transmission</dt><dd>Respiratory, fecal-oral, vectorborne, skin to skin, exchange of serum or other body fluids, contact with fomites</dd>
+    </dl>
+    <div class="tlgrid">
+      <figure class="tl" style="margin:0"><h4>Common source · point</h4>
+        <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve with one sharp peak">
+          <line class="grid" x1="20" y1="100" x2="290" y2="100"/>
+          <rect class="bar" x="70" y="88" width="16" height="12"/><rect class="bar" x="88" y="60" width="16" height="40"/><rect class="bar" x="106" y="22" width="16" height="78"/><rect class="bar" x="124" y="44" width="16" height="56"/><rect class="bar" x="142" y="76" width="16" height="24"/><rect class="bar" x="160" y="92" width="16" height="8"/>
+          <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
+        </svg>
+        <p>Everyone exposed at <b>one specific time</b>, e.g., one contaminated meal. Gives one sharp rise and fall, spanning about one incubation period.</p></figure>
+      <figure class="tl" style="margin:0"><h4>Common source · continuous</h4>
+        <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve that rises and stays on a plateau">
+          <line class="grid" x1="20" y1="100" x2="290" y2="100"/>
+          <rect class="bar" x="40" y="84" width="16" height="16"/><rect class="bar" x="58" y="56" width="16" height="44"/><rect class="bar" x="76" y="44" width="16" height="56"/><rect class="bar" x="94" y="40" width="16" height="60"/><rect class="bar" x="112" y="46" width="16" height="54"/><rect class="bar" x="130" y="42" width="16" height="58"/><rect class="bar" x="148" y="48" width="16" height="52"/><rect class="bar" x="166" y="44" width="16" height="56"/><rect class="bar" x="184" y="70" width="16" height="30"/><rect class="bar" x="202" y="90" width="16" height="10"/>
+          <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
+        </svg>
+        <p>People <b>repeatedly exposed</b> to the same source over days or longer, e.g., a contaminated well. Gives a plateau that falls only when the source is removed.</p></figure>
+      <figure class="tl" style="margin:0"><h4>Propagated</h4>
+        <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve with successive taller waves">
+          <line class="grid" x1="20" y1="100" x2="290" y2="100"/>
+          <rect class="bar" x="30" y="90" width="14" height="10"/>
+          <rect class="bar" x="80" y="86" width="14" height="14"/><rect class="bar" x="96" y="78" width="14" height="22"/><rect class="bar" x="112" y="88" width="14" height="12"/>
+          <rect class="bar" x="160" y="76" width="14" height="24"/><rect class="bar" x="176" y="56" width="14" height="44"/><rect class="bar" x="192" y="70" width="14" height="30"/>
+          <rect class="bar" x="236" y="60" width="14" height="40"/><rect class="bar" x="252" y="30" width="14" height="70"/><rect class="bar" x="268" y="52" width="14" height="48"/>
+          <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
+        </svg>
+        <p><b>Person-to-person</b> spread over time. Waves about one incubation period apart, each one usually bigger.</p></figure>
+      <figure class="tl" style="margin:0"><h4>Mixed</h4>
+        <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve with a sharp first peak followed by smaller later waves">
+          <line class="grid" x1="20" y1="100" x2="290" y2="100"/>
+          <rect class="bar" x="40" y="80" width="16" height="20"/><rect class="bar" x="58" y="24" width="16" height="76"/><rect class="bar" x="76" y="50" width="16" height="50"/><rect class="bar" x="94" y="86" width="16" height="14"/>
+          <rect class="bar2" x="150" y="78" width="16" height="22"/><rect class="bar2" x="168" y="66" width="16" height="34"/><rect class="bar2" x="186" y="82" width="16" height="18"/>
+          <rect class="bar2" x="232" y="84" width="16" height="16"/><rect class="bar2" x="250" y="78" width="16" height="22"/>
+          <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
+        </svg>
+        <p><b>Common source first</b>, then <b>secondary person-to-person</b> cases (in a different color), e.g., a food-borne outbreak that spreads in households.</p></figure>
+    </div>
+    <p class="note"><b>Note</b>The curve shapes are typical textbook patterns to help you recognize each one, not data from the slides.</p>
+    <p class="why"><b>Why the curve shape tells you the pattern</b>Everyone exposed at once gets sick within one incubation period, so you see one peak. A source that stays contaminated keeps producing cases, so you see a plateau. In person-to-person spread, each generation of cases infects the next, so the waves are spaced one incubation period apart.</p>
+  </div>
+
+  <div class="block" id="s5">
+    <div class="stephead"><span class="sn">5</span><h3>Test hypotheses</h3></div>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">1</span>Laboratory investigations</h4><ol class="num"><li>Cultures from patients and, if appropriate, from possible vehicles (food, water)</li><li>Stool examinations for ova and parasites</li><li>Serum antibody tests, e.g., <b>acute and convalescent</b> samples to look for a rise in antibodies</li><li>Tests for non-microbiologic agents such as toxins or drugs</li></ol></div>
+      <div class="card"><h4><span class="tag">2</span>Epidemiologic investigation</h4><p>The <b>efficient</b> way to test hypotheses is a <b>case-control study</b>: compare what the sick (cases) and the well (controls) were exposed to.</p></div>
+    </div>
+    <p class="why"><b>Why paired acute and convalescent sera</b>A single antibody result can't tell an old infection from a new one. If antibodies <i>rise</i> between the sample taken when sick and the one taken weeks later, the infection is recent, which links it to this outbreak.</p>
+    <p class="why"><b>Why case-control fits an outbreak</b>The cases already exist, and you need an answer fast. A case-control study can ask about many possible exposures (each dish, the water, contacts) in a few days. A cohort would take far too long.</p>
+  </div>
+
+  <div class="block" id="s6">
+    <div class="stephead"><span class="sn">6</span><h3>Initiate control measures</h3></div>
+    <div class="grid2">
+      <div class="card"><h4><span class="tag">1</span>Sanitation</h4><p>Modify the environment:</p><ol class="num"><li>Remove the pathogen from its sources (water, food)</li><li>Remove the infected human source from where they can spread it (<b>quarantine</b>)</li><li>Prevent contact with the source by cleaning the environment or removing susceptible people (<b>evacuation</b>)</li></ol></div>
+      <div class="card"><h4><span class="tag">2</span>Prophylaxis</h4><p>Put a <b>barrier to infection</b>, such as a vaccine, inside susceptible hosts. Routine immunizations usually start in infancy. Short-term protection is also available for travelers to countries with endemic disease.</p></div>
+      <div class="card"><h4><span class="tag">3</span>Diagnosis and treatment</h4><p>Treat infected people (e.g., TB, syphilis, meningococcal meningitis) <b>so they don't spread it to others</b>.</p></div>
+      <div class="card"><h4><span class="tag">4</span>Control of disease vectors</h4><p>Mosquitoes (malaria, dengue, yellow fever) and <i>Ixodes</i> ticks (Lyme disease).</p></div>
+    </div>
+    <p class="why"><b>Why four types</b>Each one breaks a different link in the chain of infection. Sanitation targets the source, prophylaxis protects the host, treatment shortens how long a case is infectious, and vector control stops the carrier.</p>
+  </div>
+
+  <div class="block" id="s7">
+    <div class="stephead"><span class="sn">7</span><h3>Initiate follow-up surveillance to evaluate control measures</h3></div>
+    <p class="prose">No medical or public health intervention is adequate without follow-up surveillance of the problem that caused the outbreak. This step evaluates whether the control measures worked. If possible, surveillance after an outbreak should be <b>active</b>, because it is more reliable than passive.</p>
+    <p class="why"><b>Why active after an outbreak</b>Right after a control measure, the question is whether cases have truly stopped. Passive reporting could miss the few remaining cases. Actively looking for them confirms the outbreak is really over.</p>
+  </div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="unit" id="practice">
+  <div class="unit-head">
+    <span class="no">Practice</span>
+    <h2>Check yourself</h2>
+    <p>Tap an answer. You'll see right away whether it's correct, along with the explanation. Items marked <b>slide</b> are the lecture's own practice activity; the rest were written for this reviewer. The choices are shuffled each time you start over.</p>
+  </div>
+  <div class="scorebar" id="scorebar">
+    <div class="score"><span class="eyebrow">Score</span><b id="scoreNum">0 / 0</b><span id="scoreLeft" class="left">35 left</span></div>
+    <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+    <button class="btn ghost" type="button" id="resetQuiz">Start over</button>
+  </div>
+  <div class="block"><h3>A · Name the study design</h3><div class="qs" id="qA"></div></div>
+  <div class="block"><h3>B · Compute and interpret</h3><div class="qs" id="qB"></div></div>
+  <div class="block"><h3>C · Concepts</h3><div class="qs" id="qC"></div></div>
+  <div class="finalmsg" id="finalMsg" hidden></div>
+</section>
+
+<footer class="foot">
+  <p>Based on the MTY1104 BIOEPI lectures for Weeks 14–16 (A.Y. 2026–2027), prepared by A. J. Gonzales, RMT; A. V. A. Somo, RMT; and P. R. F. Bremner, RMT, MSMT. Main reference: Elmore et al., <i>Jekel's Epidemiology, Biostatistics, Preventive Medicine, and Public Health</i>, 5th ed. (2020).</p>
+  <p>Explanations marked "Why", the curve shapes, the definitions of the special trial designs, and the practice items outside the slide activity were added for study. Check them against your lectures.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var T = {
+    start:{q:"Did the investigator assign the exposure or intervention?", hint:"Assigned means the researcher decided who gets it, often by randomization.", o:[["Yes, the investigator assigned it","assigned"],["No, people were only observed","obs"]]},
+    assigned:{q:"Were whole groups (schools, barangays, clinics) assigned instead of individual people?", o:[["Yes, whole groups","R:cluster"],["No, individuals","indiv"]]},
+    indiv:{q:"Was each person compared with their own earlier measurement, with no separate control group?", o:[["Yes, before and after in one group","R:within"],["No, there were separate groups","R:rct"]]},
+    obs:{q:"Is the unit of analysis whole populations (cities, provinces, countries) rather than individual people?", o:[["Yes, population-level data","eco"],["No, individual people","ind"]]},
+    eco:{q:"Was it one point in time, or trends over many years?", o:[["One point in time","R:ecoxs"],["Trends over many years","R:ecolong"]]},
+    ind:{q:"Were the data people's own words and meanings (interviews, focus groups) rather than counts?", o:[["Yes, words and meanings","R:qual"],["No, numbers and categories","q2"]]},
+    q2:{q:"Were exposure and disease measured at the same time?", o:[["Yes, at the same time","R:xs"],["No, at different times","q3"]]},
+    q3:{q:"How were the groups chosen at the start?", o:[["By disease: cases and controls","cc"],["By exposure: exposed and unexposed","coh"]]},
+    cc:{q:"Were the cases and controls taken from inside an existing, already-followed cohort?", o:[["Yes, inside a cohort","R:nested"],["No","R:cc"]]},
+    coh:{q:"Was the exposure taken from past records, with outcomes checked up to now?", o:[["Yes, historical records","R:retro"],["No, enrolled now and followed into the future","R:pro"]]}
+  };
+  var R = {
+    cluster:["Cluster randomized controlled trial","Whole groups are randomized. Often a field / community trial. The analysis must account for intra-cluster correlation.","#rct"],
+    within:["Within-group experimental design","One group measured before and after an intervention. Each person is their own control.","#w15b"],
+    rct:["Randomized controlled trial (between-group)","Individuals are randomized to treatment or control. If it's in a health facility, it's a clinical trial.","#rct"],
+    ecoxs:["Cross-sectional ecological study","Population-level data at one time. Watch for the ecological fallacy.","#eco"],
+    ecolong:["Longitudinal ecological study","Population-level trends over many years, compared with changes in society.","#eco-long"],
+    qual:["Qualitative study","Ethnography, interviews, focus groups, key informants. Generates hypotheses.","#qual"],
+    xs:["Cross-sectional survey (prevalence survey)","A snapshot of individuals. Measures prevalence; temporal order is unclear; late-look bias.","#xs"],
+    nested:["Nested case-control study","Cases and a sample of controls drawn from within a cohort, using data or specimens collected earlier.","#nested"],
+    cc:["Case-control study","Start from disease, look back for exposure. Gives an odds ratio.","#cc"],
+    retro:["Retrospective cohort study","Exposure from historical data, followed up to the present. Gives risk and RR.","#cohort"],
+    pro:["Prospective cohort study","Exposure measured now, outcomes collected in the future. Gives true (absolute) risk and RR.","#cohort"]
+  };
+  var box = document.getElementById('finder'), trail = [];
+  function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function render(key){
+    box.innerHTML='';
+    if(trail.length){ var t=el('div','trail'); trail.forEach(function(s){ t.appendChild(el('span',null,s)); }); box.appendChild(t); }
+    if(key.indexOf('R:')===0){
+      var r=R[key.slice(2)], res=el('div','result');
+      res.appendChild(el('span','eyebrow','Design'));
+      res.appendChild(el('span','name',r[0]));
+      res.appendChild(el('p',null,r[1]));
+      var a=el('a',null,'Go to this design'); a.href=r[2]; res.appendChild(a);
+      box.appendChild(res);
+    } else {
+      var n=T[key];
+      box.appendChild(el('p','q',n.q));
+      if(n.hint) box.appendChild(el('p','hint',n.hint));
+      var o=el('div','opts');
+      n.o.forEach(function(op){ var b=el('button','btn',op[0]); b.type='button'; b.addEventListener('click',function(){ trail.push(op[0]); render(op[1]); }); o.appendChild(b); });
+      box.appendChild(o);
+    }
+    if(trail.length){ var rs=el('button','btn ghost','Start over'); rs.type='button'; rs.addEventListener('click',function(){ trail=[]; render('start'); }); box.appendChild(rs); }
+  }
+  render('start');
+})();
+</script>
+<script>
+(function(){
+  // Each question: group, id, optional src, question, options (first one is correct; shuffled on render), explanation (HTML)
+  var Q = [
+    ["A","A1","slide","Researchers surveyed 600 Medical Technology students at a university in Manila to find their sleep duration and current stress levels during finals week. Both were measured during the same week.",
+      ["Cross-sectional survey","Prospective cohort study","Case-control study","Cross-sectional ecological study"],
+      "Individual students, with exposure (sleep) and outcome (stress) measured <b>at the same time</b>. Because of that, you can't tell whether poor sleep causes stress or stress causes poor sleep."],
+    ["A","A2","slide","Researchers compared average air pollution levels and asthma prevalence across 12 Philippine cities using population-level data from 2025.",
+      ["Cross-sectional ecological study","Longitudinal ecological study","Cross-sectional survey","Prospective cohort study"],
+      "The unit is the <b>city</b> (population-level data) at <b>one point in time</b> (2025). Watch for the ecological fallacy: you don't know whether the people with asthma are the ones breathing the most polluted air."],
+    ["A","A3","slide","Researchers examined annual smoking prevalence and lung cancer mortality across five Philippine provinces from 2010 to 2025 to see whether changes in smoking were associated with changes in lung cancer mortality over time.",
+      ["Longitudinal ecological study","Cross-sectional ecological study","Retrospective cohort study","Case-control study"],
+      "Population-level data (provinces) followed as <b>trends over many years</b>, comparing changes in exposure with changes in disease rates."],
+    ["A","A4","","200 hospital patients with tuberculosis and 200 patients admitted for fractures are asked whether they lived in crowded housing during the past five years.",
+      ["Case-control study","Retrospective cohort study","Cross-sectional survey","Nested case-control study"],
+      "Groups were chosen by <b>disease status</b> (TB = cases; fracture patients = controls with an unrelated condition from the same hospital), then asked about <b>past exposure</b>. Use an odds ratio and watch for recall bias. It isn't nested, because there's no cohort that was being followed."],
+    ["A","A5","","In 2026, researchers enroll 1,500 healthy adults, record whether each drinks sugary drinks daily, and check them every year for 10 years for type 2 diabetes.",
+      ["Prospective cohort study","Retrospective cohort study","Randomized controlled trial","Cross-sectional survey"],
+      "Grouped by <b>exposure</b>, disease-free at the start, and followed <b>from the present into the future</b>. It isn't an RCT, because the participants chose their own drinks; nobody assigned them."],
+    ["A","A6","","Using 2005 employment records of abattoir workers and office staff, investigators check today's lab records to see who has since developed <i>Toxoplasma</i> antibodies.",
+      ["Retrospective cohort study","Case-control study","Prospective cohort study","Nested case-control study"],
+      "Groups were defined by <b>past exposure</b> (abattoir vs office) from historical data and followed up to the present for the outcome. It's still exposure → disease, just using old records."],
+    ["A","A7","","A cohort of 20,000 blood donors gave stored serum in 2015. In 2026, the 80 who developed liver cancer and 320 randomly chosen donors who didn't are tested for a viral marker in their 2015 serum.",
+      ["Nested case-control study","Case-cohort study","Prospective cohort study","Hospital-based case-control study"],
+      "Cases and controls were drawn from <b>inside an existing cohort</b> after the outcome appeared, and the stored specimens were tested only for them. It isn't a case-cohort study, because there the controls are picked <i>before</i> any cases develop."],
+    ["A","A8","","Focus groups with mothers in a barangay explore why they delay bringing feverish children to the health center.",
+      ["Qualitative study","Cross-sectional survey","Cross-sectional ecological study","Case-control study"],
+      "Focus groups gather reasons in participants' <b>own words</b>. This generates hypotheses but can't test them."],
+    ["A","A9","","Twenty barangays are randomly assigned either to a household dengue-prevention program or to usual health education, and dengue cases are compared after one year.",
+      ["Cluster randomized controlled trial (field / community trial)","Individual randomized clinical trial","Longitudinal ecological study","Prospective cohort study"],
+      "<b>Whole barangays</b> are randomized, not individuals. This avoids contamination between neighbors, and the analysis must account for intra-cluster correlation."],
+    ["A","A10","","Hospitalized pneumonia patients are randomly assigned to a new antibiotic or the standard antibiotic. Neither the patients nor the assessing doctors know which drug each patient got.",
+      ["Randomized double-blinded clinical trial","Cluster randomized field trial","Prospective cohort study","Within-group (before-and-after) design"],
+      "Individuals are randomized in a <b>health facility</b> (clinical trial) and their outcomes are compared between groups. Blinding both patients and assessors prevents post-randomization confounding."],
+    ["A","A11","","Thirty employees have their blood pressure measured, join a 12-week exercise program, and are measured again.",
+      ["Within-group (before-and-after) experimental design","Between-group randomized controlled trial","Prospective cohort study","Cross-sectional survey"],
+      "There's <b>a single group</b> and each person is their own control. With no separate control group, anything else that changed over those 12 weeks could also explain the result."],
+
+    ["B","B1","","A cohort follows 1,000 smokers and 2,000 nonsmokers. Lung cancer develops in 30 smokers and 10 nonsmokers. What is the relative risk (RR)?",
+      ["6","3","0.17","25"],
+      "<ol><li>Risk in exposed = a/(a+b) = 30/1,000 = 0.030</li><li>Risk in unexposed = c/(c+d) = 10/2,000 = 0.005</li><li>RR = 0.030 / 0.005 = <b>6</b>. Smokers have 6 times the risk.</li></ol><p>3 is a common slip: it comes from dividing the raw counts (30 ÷ 10) without accounting for the group sizes.</p>"],
+    ["B","B2","","Same cohort: 30 cases among 1,000 smokers, 10 among 2,000 nonsmokers. What is the risk difference?",
+      ["25 per 1,000","20 per 1,000","6 per 1,000","5 per 1,000"],
+      "Risk difference = 0.030 − 0.005 = 0.025, which is <b>25 extra cases per 1,000</b> smokers. It's an absolute measure, so it tells you how many cases the exposure adds."],
+    ["B","B3","","A case-control study has 100 lung cancer cases and 100 controls. 60 cases and 25 controls smoked. What is the odds ratio?",
+      ["4.5","2.4","1.5","0.22"],
+      "<ol><li>a = 60 (exposed cases), b = 25 (exposed controls), c = 40 (unexposed cases), d = 75 (unexposed controls)</li><li>OR = (a × d)/(b × c) = (60 × 75)/(25 × 40) = 4,500/1,000 = <b>4.5</b></li></ol>"],
+    ["B","B4","slide","A case-control study of smoking and lung cancer finds OR = 4.5. Which interpretation is correct?",
+      ["Smokers have 4.5 times the odds of lung cancer compared with non-smokers","Smokers have 4.5 times the risk of lung cancer compared with non-smokers","4.5% of smokers will develop lung cancer","Lung cancer patients smoke 4.5 times more cigarettes"],
+      "Say <b>odds</b>, not risk. The investigator fixed the number of cases and controls, so a case-control study can't measure risk. It can only compare the odds of exposure."],
+    ["B","B5","","In a case-control study of a diarrheal disease, 10 of 50 cases and 25 of 50 controls had been vaccinated. What is the OR, and what does it mean?",
+      ["0.25, so vaccination is protective","4.0, so vaccination is a risk factor","0.25, so vaccination is a risk factor","0.4, so there is no association"],
+      "a = 10, b = 25, c = 40, d = 25. OR = (10 × 25)/(25 × 40) = 250/1,000 = <b>0.25</b>. Because OR &lt; 1, the exposure is <b>protective</b>."],
+    ["B","B6","","A cohort study finds RR = 1.0 for coffee drinking and a certain cancer. What does this mean?",
+      ["No association between coffee and the cancer","Coffee protects against the cancer","Coffee doubles the risk of the cancer","The RR can't be computed in a cohort"],
+      "RR = 1 means the risk is the <b>same</b> in both groups. Above 1 means a risk factor, and below 1 means protective."],
+
+    ["C","C1","","A prevalence survey of a fast-killing cancer finds mostly mild, slow-growing cases. What bias is this?",
+      ["Neyman (late-look) bias","Recall bias","Ecological fallacy","Loss to follow-up"],
+      "Severe cases died before the survey, so only the longer-lasting, milder cases were left to count. In screening programs this is called <b>length bias</b>."],
+    ["C","C2","","Countries with higher average fat intake have higher breast cancer rates. A student concludes that every woman who eats more fat is at higher risk. What is the error?",
+      ["Ecological fallacy","Recall bias","Late-look bias","Contamination"],
+      "Country averages can't show whether the <i>women who ate more fat</i> are the ones who got cancer. Concluding something about individuals from group data is the ecological fallacy."],
+    ["C","C3","","An outbreak team defines a case as “vomiting within 24 hours after eating the potato salad.” What's wrong with this case definition?",
+      ["It includes the exposure being investigated","It has no laboratory confirmation","It restricts cases by time","Vomiting is not an objective criterion"],
+      "Every case would have eaten the potato salad by definition, so the hypothesis can't be tested fairly. A case definition uses <b>clinical criteria plus time, place and person</b>, never the suspected exposure."],
+    ["C","C4","","A patient has the typical clinical signs of measles but no laboratory test yet. How is the case classified?",
+      ["Probable","Confirmed","Possible (suspected)","Not a case"],
+      "<b>Confirmed</b> means lab confirmation. <b>Probable</b> means typical clinical features without lab confirmation. <b>Possible</b> means fewer of the typical features."],
+    ["C","C5","","Another patient has only fever and a mild rash, which are fewer of the typical features of measles. How is the case classified?",
+      ["Possible (suspected)","Probable","Confirmed","Index case"],
+      "Fewer typical features and no lab test make it a <b>possible (suspected)</b> case. The index case is the person who first brought the infection into the community, which is a different idea."],
+    ["C","C6","","Forty wedding guests fall ill between 6 and 30 hours after the reception, and no new cases appear afterward. What pattern of spread is this?",
+      ["Common-source, point-source outbreak","Continuous common-source outbreak","Propagated outbreak","Mixed outbreak"],
+      "Everyone was exposed at <b>one specific time</b> (the meal), and cases cluster in one sharp peak within one incubation period, with no later waves."],
+    ["C","C7","","A town's cases come in waves about two weeks apart, each one larger than the last. What pattern of spread is this?",
+      ["Propagated outbreak","Point-source outbreak","Continuous common-source outbreak","Mixed outbreak"],
+      "This is <b>person-to-person</b> transmission. Each generation of cases infects the next, so the waves are about one incubation period apart."],
+    ["C","C8","","Residents keep drinking from one contaminated well for three weeks, and cases stay level until the well is closed. What pattern is this?",
+      ["Continuous common-source outbreak","Point-source outbreak","Propagated outbreak","Mixed outbreak"],
+      "People are <b>repeatedly exposed</b> to the same source over days or longer. The curve forms a plateau that drops only when the source is removed."],
+    ["C","C9","","The provincial health office phones every hospital weekly to ask for new leptospirosis cases. What kind of surveillance is this?",
+      ["Active surveillance","Passive surveillance","A case-control study","Follow-up laboratory investigation"],
+      "Health authorities <b>reach out</b> to collect the data instead of waiting for reports. It is more complete and timely, but also more expensive and labor-intensive."],
+    ["C","C10","","Which is the FIRST step of an outbreak investigation?",
+      ["Establish the diagnosis","Establish the case definition","Initiate control measures","Develop hypotheses"],
+      "First, confirm that the reported disease really is the suspected disease. Remember the smallpox scare that turned out to be chickenpox. The order is: diagnosis → case definition → time/place/person → hypotheses → test → control → follow-up surveillance."],
+    ["C","C11","","Which step comes right after establishing the case definition?",
+      ["Characterize the epidemic by time, place and person","Develop hypotheses","Test hypotheses","Initiate control measures"],
+      "Step 3 is time, place and person. Don't start collecting data until the case definition exists, because the definition decides who counts as a case."],
+    ["C","C12","","Isolating an infected person so they can't spread the disease belongs to which type of control measure?",
+      ["Sanitation","Prophylaxis","Diagnosis and treatment","Control of disease vectors"],
+      "In the slides, sanitation includes removing the human source from environments where they can spread it (<b>quarantine</b>), along with removing the agent from water or food and evacuating susceptible people."],
+    ["C","C13","","Why are paired acute and convalescent serum samples tested?",
+      ["To look for a rise in antibodies that shows a recent infection","To grow the organism in culture","To find ova and parasites","To detect toxins or drugs"],
+      "A single antibody result can't tell an old infection from a new one. A <b>rise</b> between the two samples shows the infection is recent, which links it to this outbreak."],
+    ["C","C14","","What is the most efficient epidemiologic design for testing hypotheses during an outbreak?",
+      ["Case-control study","Prospective cohort study","Randomized controlled trial","Longitudinal ecological study"],
+      "The cases already exist and you need answers fast. A case-control study can compare many exposures, such as each dish, the water and contacts, within days."],
+    ["C","C15","","Why can't an RCT be used to test whether smoking causes lung cancer?",
+      ["It would be unethical to assign people to a harmful exposure","RCTs can't measure cancer outcomes","Smoking can't be randomized statistically","An RCT would be too quick to show cancer"],
+      "Experiments can only assign interventions expected to help, or at least not harm. Harmful exposures are studied with <b>cohort or case-control</b> designs."],
+    ["C","C16","","A rare disease affects 1 in 50,000 people. Which observational design is most practical?",
+      ["Case-control study","Prospective cohort study","Cross-sectional survey","Randomized controlled trial"],
+      "A cohort would need millions of people to get enough cases. A case-control study starts with the existing cases from registries or hospitals. It's best when prevalence is under 1%."],
+    ["C","C17","","Which measure can a case-control study NOT give you?",
+      ["Absolute risk of disease in the exposed","Odds ratio","Odds of exposure among cases","Whether an exposure is protective"],
+      "The investigator fixed how many cases and controls to include, so a/(a+b) isn't a real risk. Only a cohort gives a true (absolute) risk."],
+    ["C","C18","","In a cluster RCT, what must the analysis account for?",
+      ["Intra-cluster correlation","Recall bias","Late-look bias","The ecological fallacy"],
+      "People in the same school or barangay are more alike than people in different clusters. Treating them as fully independent gives overly precise results."]
+  ];
+
+  var answered = 0, correct = 0, total = Q.length;
+  var elNum = document.getElementById('scoreNum'), elLeft = document.getElementById('scoreLeft'), elFill = document.getElementById('meterFill'), elFinal = document.getElementById('finalMsg');
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function upd(){
+    elNum.textContent = correct + ' / ' + answered;
+    elLeft.textContent = (total - answered) + ' left';
+    elFill.style.width = (answered / total * 100) + '%';
+    if (answered === total) {
+      var pct = Math.round(correct / total * 100);
+      elFinal.hidden = false;
+      elFinal.textContent = 'Done: ' + correct + ' of ' + total + ' correct (' + pct + '%). ' + (pct >= 80 ? 'Great work. Start over to try the shuffled version.' : 'Review the explanations for the ones you missed, then start over.');
+    } else { elFinal.hidden = true; }
+  }
+  function build(){
+    answered = 0; correct = 0;
+    ['A','B','C'].forEach(function(g){ document.getElementById('q' + g).innerHTML = ''; });
+    Q.forEach(function(q){
+      var card = document.createElement('div'); card.className = 'qq';
+      var head = document.createElement('div'); head.className = 'qh';
+      head.innerHTML = '<span class="qid">' + q[1] + '</span><p>' + q[3] + '</p>' + (q[2] ? '<span class="qsrc">' + q[2] + '</span>' : '');
+      card.appendChild(head);
+      var opts = document.createElement('div'); opts.className = 'opts-mc'; opts.setAttribute('role', 'group'); opts.setAttribute('aria-label', 'Choices for ' + q[1]);
+      var letters = 'ABCD';
+      shuffle(q[4].map(function(t, i){ return {t: t, ok: i === 0}; })).forEach(function(o, k){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+        b.innerHTML = '<span class="ltr">' + letters[k] + '</span><span>' + o.t + '</span>';
+        b.dataset.ok = o.ok ? '1' : '';
+        b.addEventListener('click', function(){
+          if (card.classList.contains('done')) return;
+          card.classList.add('done');
+          answered++; if (o.ok) correct++;
+          opts.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; if (x.dataset.ok) x.classList.add('right'); });
+          if (!o.ok) b.classList.add('wrong');
+          var fb = document.createElement('div'); fb.className = 'fb ' + (o.ok ? 'good' : 'bad');
+          fb.innerHTML = '<p class="verdict">' + (o.ok ? 'Correct' : 'Not quite. The answer is: ' + q[4][0]) + '</p><div class="expl">' + q[5] + '</div>';
+          card.appendChild(fb);
+          upd();
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      document.getElementById('q' + q[0]).appendChild(card);
+    });
+    upd();
+  }
+  document.getElementById('resetQuiz').addEventListener('click', function(){ build(); document.getElementById('practice').scrollIntoView(); });
+  build();
+})();
+</script>
+
+</body>
+</html>

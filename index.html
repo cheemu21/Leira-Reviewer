@@ -214,6 +214,66 @@ svg .cap{fill:var(--muted); font:500 10px var(--f-mono)}
 .fb .expl ol{padding-left:1.3rem; display:grid; gap:.2rem}
 .fb .expl p{margin-top:.25rem}
 .finalmsg{font-family:var(--f-display); font-weight:700; font-size:1.1rem; background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:8px; padding:.8rem 1rem}
+/* ---------- phone layout ---------- */
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+.map-m{display:none}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top{padding-block:1.6rem 1rem}
+  .unit{padding-block:1.6rem .25rem; gap:1.25rem}
+  .block{gap:.75rem}
+  h3{font-size:1.12rem}
+  .navlinks a{padding:.55rem .75rem; font-size:.85rem}
+  html{scroll-padding-top:4rem}
+  /* design map: vertical list instead of the wide tree */
+  .map{display:none}
+  .map-m{display:grid; gap:.9rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.9rem}
+  .mg{display:grid; gap:.45rem}
+  .mh{font-family:var(--f-display); font-weight:800; font-size:1.05rem; padding:.35rem .6rem; border-radius:6px; color:var(--bg)}
+  .mh.obs{background:var(--accent)} .mh.exp{background:var(--dis)}
+  .mh small{font-family:var(--f-body); font-weight:400; font-size:.8rem; opacity:.9}
+  .ml{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); border-left:3px solid var(--line); padding-left:.5rem}
+  .ml.gen{border-color:var(--accent)} .ml.test{border-color:var(--dis)}
+  .mrow{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:.4rem}
+  .mrow .node{padding:.55rem .5rem}
+  /* tables become stacked cards */
+  .tbl.stack{border:0; background:transparent; overflow:visible}
+  .tbl.stack table, .tbl.wide.stack table{min-width:0}
+  .tbl.stack thead{display:none}
+  .tbl.stack tbody{display:grid; gap:.55rem}
+  .tbl.stack tr{display:grid; background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden}
+  .tbl.stack th, .tbl.stack td{display:block; border:0; padding:.4rem .75rem; white-space:normal}
+  .tbl.stack tbody th{background:var(--accent-soft); font-size:.98rem}
+  .tbl.stack td + td, .tbl.stack th + td{border-top:1px solid var(--line)}
+  .tbl.stack td[data-label]::before{content:attr(data-label); display:block; font-family:var(--f-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:.1rem}
+  /* 2x2 tables and formulas fit the card */
+  .tt{font-size:.82rem; border-spacing:2px}
+  .tt th, .tt td{padding:.35rem .4rem}
+  .tt .cell{min-width:2.4rem}
+  .formula{font-size:.84rem; white-space:normal; line-height:1.7}
+  /* key-value lists stack */
+  .kv{grid-template-columns:1fr; gap:.05rem}
+  .kv dd{margin-bottom:.45rem}
+  /* bigger tap targets */
+  .btn{padding:.65rem .9rem; font-size:.95rem}
+  .finder .opts{display:grid}
+  .finder .opts .btn{text-align:left}
+  .opt{padding:.7rem .75rem; font-size:.97rem}
+  .stepper{grid-template-columns:1fr 1fr}
+  .stepper li{padding:.6rem}
+  .card{padding:.85rem .9rem}
+  /* compact score bar */
+  .scorebar{top:calc(env(safe-area-inset-top, 0px) + 3.3rem); padding:.4rem .7rem; gap:.3rem .6rem}
+  .scorebar .eyebrow{display:none}
+  .score b{font-size:1.1rem}
+  .scorebar .btn{padding:.45rem .7rem; font-size:.85rem}
+  .meter{height:6px}
+  .qq{padding:.8rem .85rem}
+  .qq .qh{flex-wrap:wrap}
+  .qq .qsrc{margin-left:0}
+  .card .tbl th, .card .tbl td{padding:.35rem .45rem; font-size:.84rem}
+  .card .tbl thead th{white-space:normal}
+}
 .foot{margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; display:grid; gap:.3rem}
 </style>
 
@@ -270,6 +330,17 @@ svg .cap{fill:var(--muted); font:500 10px var(--f-mono)}
       </div>
       <div class="strength">Increasing strength of epidemiologic evidence</div>
     </div></div>
+    <div class="map-m" aria-label="Map of study designs">
+      <div class="mg"><p class="mh obs">Observational <small>investigator only watches</small></p>
+        <p class="ml gen">Hypothesis-generating · distribution of disease</p>
+        <div class="mrow"><a class="node" href="#qual">Qualitative<small>interviews, focus groups</small></a><a class="node" href="#xs">Cross-sectional<small>prevalence survey</small></a><a class="node" href="#eco">Ecological<small>cross-sectional or longitudinal</small></a></div>
+        <p class="ml test">Hypothesis-generating OR testing · cause of disease</p>
+        <div class="mrow"><a class="node" href="#cc">Case-control<small>start from disease</small></a><a class="node" href="#cohort">Cohort<small>start from exposure</small></a></div></div>
+      <div class="mg"><p class="mh exp">Experimental <small>investigator assigns</small></p>
+        <p class="ml test">Hypothesis-generating OR testing · cause of disease</p>
+        <div class="mrow"><a class="node" href="#rct">RCT<small>clinical or field / community</small></a></div></div>
+      <div class="strength">Weakest → strongest evidence, top to bottom</div>
+    </div>
     <p class="why"><b>Why</b>The further right a design sits, the better it can show that the exposure came <i>before</i> the disease and that the groups being compared were fair. Those two things are what you need to claim cause. That is why an RCT gives the strongest evidence and a cross-sectional or ecological study the weakest.</p>
   </div>
 
@@ -898,6 +969,19 @@ svg .cap{fill:var(--muted); font:500 10px var(--f-mono)}
 </footer>
 </div>
 
+<script>
+(function(){
+  document.querySelectorAll('.tbl > table').forEach(function(t){
+    var head = t.querySelector('thead tr'); if(!head) return;
+    var labels = [].map.call(head.children, function(h){ return h.textContent.trim(); });
+    if (t.closest('.card') && labels.length <= 3) return; // small example tables inside cards stay as tables
+    t.parentElement.classList.add('stack');
+    t.querySelectorAll('tbody tr').forEach(function(r){
+      [].forEach.call(r.children, function(c, i){ if (c.tagName === 'TD' && labels[i]) c.setAttribute('data-label', labels[i]); });
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   var T = {

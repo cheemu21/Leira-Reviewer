@@ -303,7 +303,7 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 <header class="top">
   <p class="eyebrow">Leira Reviewer · MTY1104 · BIOEPI · Weeks 14–16 · 1st Semester A.Y. 2026–2027</p>
   <h1>Study Designs, Surveillance &amp; Outbreaks</h1>
-  <p class="lede">A reviewer for the four lectures: observational designs for generating hypotheses, cohort and case-control studies, experimental designs, and surveillance with outbreak investigation. Every idea comes with the reason behind it. The practice section at the end has questions you can check yourself with.</p>
+  <p class="lede">Key definitions, lists and tables from the Weeks 14–16 lectures, with a quiz at the end.</p>
   <div class="legend">
     <span><i class="sw" style="background:var(--expo)"></i>Exposure / risk factor</span>
     <span><i class="sw" style="background:var(--dis)"></i>Disease / outcome</span>
@@ -333,8 +333,8 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 <section class="unit" id="map">
   <div class="unit-head">
     <span class="no">Start here</span>
-    <h2>The map of study designs</h2>
-    <p>Every design in these lectures sits somewhere on this tree. Learn the tree first, then each section fills in one branch.</p>
+    <h2>Design map</h2>
+    <p>Every design from Weeks 14–16 on one tree. Tap a design to jump to it.</p>
   </div>
 
   <div class="block">
@@ -369,30 +369,28 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
         <div class="mrow"><a class="node" href="#rct">RCT<small>clinical or field / community</small></a></div></div>
       <div class="strength">Weakest → strongest evidence, top to bottom</div>
     </div>
-    <p class="why"><b>Why</b>The further right a design sits (or the lower, on a phone), the better it can show that the exposure came <i>before</i> the disease and that the groups being compared were fair. Those two things are what you need to claim cause. That is why an RCT gives the strongest evidence and a cross-sectional or ecological study the weakest.</p>
+    <p class="why"><b>Key</b>Stronger evidence for cause from left to right (top to bottom on a phone): RCT is strongest; cross-sectional and ecological are weakest.</p>
   </div>
 
   <div class="block">
-    <h3>Three ways to classify a design <small>Week 15 · Types of study designs</small></h3>
+    <h3>Three ways to classify a design</h3>
     <div class="tbl"><table>
       <thead><tr><th>By objective</th><th>By temporal sequence</th><th>By manipulation of variables</th></tr></thead>
       <tbody><tr>
-        <td><b>Descriptive</b>: case report, case series, ecologic studies<br><b>Analytical</b>: case-control, experimental studies</td>
+        <td><b>Descriptive</b>: case report, case series, ecologic<br><b>Analytical</b>: case-control, experimental</td>
         <td><b>Longitudinal</b>: prospective, retrospective<br><b>Cross-sectional</b>: one point in time</td>
         <td><b>Experimental</b>: clinical trial, community trial<br><b>Observational</b>: cross-sectional, case-control, cohort</td>
       </tr></tbody>
     </table></div>
-    <p class="why"><b>Why</b>One study gets a label from each column. A cohort study is <i>analytic</i> (it tests a relationship), <i>longitudinal</i> (it follows people over time) and <i>observational</i> (nobody assigned the exposure). Exam questions often ask for exactly this kind of three-part label.</p>
   </div>
 
   <div class="block" id="finder-wrap">
-    <h3>Design finder <small>answer the questions to name the design</small></h3>
+    <h3>Design finder <small>answer to name the design in a scenario</small></h3>
     <div class="finder" id="finder" aria-live="polite"></div>
-    <p class="prose" style="color:var(--muted); font-size:.92rem">Use it on any case scenario: read the scenario, then answer each question the way the scenario describes the study.</p>
   </div>
 
   <div class="block">
-    <h3>Where the investigator stands <small>the timing picture behind every design</small></h3>
+    <h3>When exposure (E) and disease (D) are measured</h3>
     <div class="tlgrid">
       <figure class="tl" style="margin:0">
         <h4>Cross-sectional</h4>
@@ -404,7 +402,7 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
           <text class="q" x="160" y="68" text-anchor="middle">?</text>
           <path class="you" d="M160 78 l-5 10 h10 z"/>
         </svg>
-        <p>E and D are measured at the same moment, so you cannot tell which came first.</p>
+        <p>E and D measured at the same time: can't tell which came first.</p>
       </figure>
       <figure class="tl" style="margin:0">
         <h4>Prospective cohort</h4>
@@ -417,7 +415,7 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
           <text class="lbl" x="216" y="62" text-anchor="middle">follow forward</text>
           <path class="you" d="M160 78 l-5 10 h10 z"/>
         </svg>
-        <p>Start now with exposed and unexposed people who are free of disease, then wait to see who gets sick.</p>
+        <p>Start with exposed and unexposed now, follow forward.</p>
       </figure>
       <figure class="tl" style="margin:0">
         <h4>Retrospective cohort</h4>
@@ -430,7 +428,7 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
           <text class="lbl" x="100" y="62" text-anchor="middle">records, followed to now</text>
           <path class="you" d="M160 78 l-5 10 h10 z"/>
         </svg>
-        <p>Still exposure → disease, but the exposure comes from old records, so there is no waiting.</p>
+        <p>Exposure from past records, followed up to now.</p>
       </figure>
       <figure class="tl" style="margin:0">
         <h4>Case-control</h4>
@@ -443,256 +441,202 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
           <text class="lbl" x="100" y="62" text-anchor="middle">look back</text>
           <path class="you" d="M160 78 l-5 10 h10 z"/>
         </svg>
-        <p>Start with people who already have the disease (cases) and people who don't (controls), then ask about past exposure.</p>
+        <p>Start with cases and controls, look back for exposure.</p>
       </figure>
     </div>
-    <p class="why"><b>Why</b>The triangle marks the present, when the investigator starts. The question mark shows what the study is trying to find out. In a cohort the unknown is the <span class="dx">disease</span>. In a case-control study the unknown is the <span class="ex">exposure</span>. That one difference explains most of their pros and cons.</p>
   </div>
 
   <div class="block">
-    <h3>All designs at a glance <small>Week 14 · advantages and disadvantages</small></h3>
+    <h3>All designs at a glance</h3>
     <div class="tbl wide"><table>
       <thead><tr><th>Design</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
       <tbody>
-        <tr><th>Qualitative research</th><td><ul><li>Generates hypotheses and explores issues in participants' own language, without the investigator's bias</li></ul></td><td><ul><li>Cannot test hypotheses</li><li>Can explore only what is presented or stated</li><li>Potential for bias</li></ul></td></tr>
-        <tr><th>Cross-sectional surveys</th><td><ul><li>Fairly quick and easy</li><li>Useful for hypothesis generation</li></ul></td><td><ul><li>No evidence of a temporal relationship between risk factor and disease</li><li>Subject to late-look bias</li><li>Not good for hypothesis testing</li></ul></td></tr>
-        <tr><th>Ecologic studies</th><td><ul><li>Fairly quick and easy</li><li>Useful for hypothesis generation</li></ul></td><td><ul><li>No causal conclusions: data are not linked to individual persons</li><li>Subject to ecologic fallacy</li><li>Not good for hypothesis testing</li></ul></td></tr>
-        <tr><th>Cohort studies</th><td><ul><li>Can be retrospective or prospective</li><li>Give a true (absolute) measure of risk</li><li>Can study many disease outcomes</li><li>Good for rare risk factors</li></ul></td><td><ul><li>Time-consuming and costly (especially prospective)</li><li>Can study only risk factors measured at the beginning</li><li>Can be used only for common diseases</li><li>Losses to follow-up</li></ul></td></tr>
-        <tr><th>Case-control studies</th><td><ul><li>Fairly quick and easy</li><li>Can study many risk factors</li><li>Good for rare diseases</li></ul></td><td><ul><li>Only a relative measure of risk (odds ratio)</li><li>Recall bias</li><li>Selecting controls may be difficult</li><li>Temporal relationship may be unclear</li><li>Only one disease outcome at a time</li></ul></td></tr>
-        <tr><th>Randomized controlled trials</th><td><ul><li>Gold standard for treatment (clinical trials) and preventive (field trials) interventions</li><li>Extensive control over the research process</li></ul></td><td><ul><li>Time-consuming and usually costly</li><li>Only interventions the investigator controls</li><li>Therapy changes and dropouts</li><li>Limited generalizability</li><li>Often unethical to perform at all</li></ul></td></tr>
-        <tr><th>Systematic reviews &amp; meta-analysis</th><td><ul><li>Less subjective than a literature review</li><li>More statistical power</li><li>Allow subgroup exploration</li><li>Quantitative estimates of effect</li></ul></td><td><ul><li>Pooling poor-quality studies does not improve their quality</li></ul></td></tr>
-        <tr><th>Cost-effectiveness analysis</th><td><ul><li>Clinically important</li></ul></td><td><ul><li>Costs and payments are hard to identify in many health systems</li></ul></td></tr>
+        <tr><th>Qualitative research</th><td><ul><li>Generates hypotheses in participants' own language, without investigator bias</li></ul></td><td><ul><li>Cannot test hypotheses</li><li>Explores only what is stated</li><li>Potential for bias</li></ul></td></tr>
+        <tr><th>Cross-sectional surveys</th><td><ul><li>Quick and easy</li><li>Hypothesis generation</li></ul></td><td><ul><li>No temporal relationship</li><li>Late-look bias</li><li>Not for hypothesis testing</li></ul></td></tr>
+        <tr><th>Ecologic studies</th><td><ul><li>Quick and easy</li><li>Hypothesis generation</li></ul></td><td><ul><li>No causal conclusions (data not linked to individuals)</li><li>Ecologic fallacy</li><li>Not for hypothesis testing</li></ul></td></tr>
+        <tr><th>Cohort studies</th><td><ul><li>Retrospective or prospective</li><li>True (absolute) measure of risk</li><li>Many disease outcomes</li><li>Good for rare risk factors</li></ul></td><td><ul><li>Time-consuming and costly</li><li>Only risk factors measured at the start</li><li>Only common diseases</li><li>Loss to follow-up</li></ul></td></tr>
+        <tr><th>Case-control studies</th><td><ul><li>Quick and easy</li><li>Many risk factors</li><li>Good for rare diseases</li></ul></td><td><ul><li>Only relative risk (odds ratio)</li><li>Recall bias</li><li>Choosing controls is hard</li><li>Temporal relationship may be unclear</li><li>One disease outcome at a time</li></ul></td></tr>
+        <tr><th>Randomized controlled trials</th><td><ul><li>Gold standard for treatment (clinical) and preventive (field) interventions</li><li>Extensive control over the research</li></ul></td><td><ul><li>Time-consuming and costly</li><li>Only exposures the investigator controls</li><li>Therapy changes and dropouts</li><li>Limited generalizability</li><li>Often unethical</li></ul></td></tr>
+        <tr><th>Systematic reviews &amp; meta-analysis</th><td><ul><li>Less subjective</li><li>More statistical power</li><li>Subgroup exploration</li><li>Quantitative estimates of effect</li></ul></td><td><ul><li>Pooling poor studies doesn't improve their quality</li></ul></td></tr>
+        <tr><th>Cost-effectiveness analysis</th><td><ul><li>Clinically important</li></ul></td><td><ul><li>Costs and payments hard to identify</li></ul></td></tr>
       </tbody>
     </table></div>
-    <p class="why"><b>Why cohort vs case-control mirror each other</b>A cohort starts from exposure, so it is good for <i>rare exposures</i> and can follow <i>many outcomes</i>, but a rare disease would need a huge cohort to produce enough cases. A case-control study starts from disease, so it is good for <i>rare diseases</i> and can ask about <i>many exposures</i>, but it can look at only the one disease it picked its cases for.</p>
   </div>
 </section>
 
 <!-- ================= WEEK 14 ================= -->
 <section class="unit" id="w14">
   <div class="unit-head">
-    <span class="no">Week 14 · Chapter 5 · Lecture 1</span>
+    <span class="no">Week 14 · Chapter 5</span>
     <h2>Observational designs for generating hypotheses</h2>
-    <p>Why research designs exist, how observational differs from experimental, and the four quick designs that suggest possible causes: qualitative studies, cross-sectional surveys, and the two kinds of ecological study.</p>
   </div>
 
   <div class="block">
     <h3>Functions of research design</h3>
-    <p><b>Research</b> is the process of answering a question with appropriately collected data. The <b>research question</b> asks what variables to describe and what relationships may exist between them. It asks for one of three things:</p>
-    <div class="grid3">
-      <div class="card"><h4><span class="tag">Type 1</span>A quantity to estimate</h4><p>"What is the prevalence of hypertension among jeepney drivers?"</p></div>
-      <div class="card"><h4><span class="tag">Type 2</span>A characteristic to describe or compare</h4><p>"How does sleep duration differ between 1st- and 4th-year students?"</p></div>
-      <div class="card"><h4><span class="tag">Type 3</span>A relationship to establish</h4><p>"Does smoking cause lung cancer?"</p></div>
-    </div>
-    <p>The <b>research design</b> is the set of rules for collecting and arranging the data for analysis. A question like "What is the frequency of a disease in a certain place and time?" has a <i>descriptive</i> answer. A question like "What caused this disease?" needs two stages:</p>
-    <div class="grid2">
-      <div class="card key"><h4><span class="tag">Stage a</span>Hypothesis generation</h4><p>Make a list of possible causes and get initial evidence that supports one or more of them.</p></div>
-      <div class="card key"><h4><span class="tag">Stage b</span>Hypothesis testing</h4><p>Make predictions from a hypothesis, then examine <i>new</i> data to see if the predictions come true.</p></div>
-    </div>
-    <p class="why"><b>Why new data</b>If you test a hypothesis on the same data that suggested it, it will almost always "pass", because that is where the idea came from. Testing on fresh data is what makes the test fair. Some designs suit generating, some suit testing, and some can do either.</p>
-    <p>The basic job of most designs is to <b>describe the pattern of health problems accurately</b> or to <b>allow a fair, unbiased comparison</b> between a group with and a group without a risk factor, disease, or intervention. A good design should:</p>
+    <dl class="kv">
+      <dt>Research</dt><dd>Answering a question with appropriately collected data.</dd>
+      <dt>Research question</dt><dd>Asks for (1) a quantity to estimate, (2) a characteristic to describe or compare, or (3) a relationship to establish.</dd>
+      <dt>Research design</dt><dd>The rules for collecting and arranging data for analysis.</dd>
+      <dt>Hypothesis generation</dt><dd>Listing possible causes and getting initial evidence for them.</dd>
+      <dt>Hypothesis testing</dt><dd>Making predictions from a hypothesis and checking them with <b>new data</b>.</dd>
+    </dl>
+    <p><b>A good design should:</b></p>
     <ol class="num">
-      <li><b>Enable a comparison</b> of a variable (e.g., disease frequency) between two or more groups at one point in time, or within one group before and after an exposure or intervention.</li>
-      <li><b>Quantify the comparison</b> in absolute terms (risk difference, rate difference) or relative terms (relative risk, odds ratio).</li>
-      <li><b>Show the temporal sequence</b>: when the risk factor and the disease occurred.</li>
-      <li><b>Minimize bias and confounding</b> and other problems that complicate interpretation.</li>
+      <li>Enable a <b>comparison</b> between groups (or one group before and after)</li>
+      <li><b>Quantify</b> it: absolute (risk/rate difference) or relative (relative risk, odds ratio)</li>
+      <li>Show the <b>temporal sequence</b> (which came first)</li>
+      <li><b>Minimize bias and confounding</b></li>
     </ol>
-    <p class="why"><b>Why temporal sequence matters</b>A cause must come before its effect. If a design can't show that the exposure came first, the association could run backwards. For example, people with a disease might change their habits <i>because</i> they are sick.</p>
   </div>
 
   <div class="block">
     <h3>Observational vs experimental</h3>
-    <div class="grid2">
-      <div class="card"><h4><span class="tag">1</span>Observational studies</h4><p>Investigators <b>observe</b> groups to learn about possible effects of a treatment or risk factor. Who ends up in the exposed or control group is <b>outside the investigator's control</b>. Can be descriptive or analytic.</p></div>
-      <div class="card"><h4><span class="tag">2</span>Experimental studies</h4><p>The investigator has <b>more control over assignment</b>, often placing participants into treatment and control groups (e.g., by randomization before any treatment starts).</p></div>
-    </div>
+    <dl class="kv">
+      <dt>Observational</dt><dd>Investigator <b>observes</b>; assignment to groups is <b>outside their control</b>. Descriptive or analytic.</dd>
+      <dt>Experimental</dt><dd>Investigator <b>controls assignment</b> (e.g., randomization) to treatment and control groups.</dd>
+    </dl>
     <div class="tbl"><table>
       <thead><tr><th></th><th>Descriptive observational</th><th>Analytic observational</th></tr></thead>
       <tbody>
-        <tr><th>Hypotheses</th><td>None specified in advance</td><td>Specified in advance</td></tr>
-        <tr><th>Data</th><td>Preexisting data often used</td><td>New data often collected</td></tr>
+        <tr><th>Hypotheses</th><td>None in advance</td><td>Specified in advance</td></tr>
+        <tr><th>Data</th><td>Often preexisting</td><td>Often new</td></tr>
         <tr><th>Result</th><td>Associations may or may not be causal</td><td>Differences between groups are measured</td></tr>
       </tbody>
     </table></div>
-    <p class="why"><b>Why it matters who assigns</b>When people choose their own exposure (smoking, diet, job), the exposed group may differ from the unexposed in many other ways, such as age, income or other habits. Those differences can create a false association (confounding). When the investigator assigns exposure by chance, the groups start out alike.</p>
   </div>
 
   <div class="block" id="qual">
     <h3>1 · Qualitative studies</h3>
-    <p class="prose">These use anthropologic techniques to hear the participants' own views. Investigators try to listen <b>without introducing their own bias</b>. The results are then reviewed for patterns, in a structured and sometimes quantitative form.</p>
-    <div class="grid2">
-      <div class="card"><h4>Techniques</h4><ol class="num"><li>Ethnographic observation</li><li>Open-ended semistructured interviews</li><li>Focus groups</li><li>Key informant interviews</li></ol></div>
-      <div class="card"><h4>Pros and cons</h4><p class="pro"><b>+</b> Generates hypotheses; explores issues in participants' own language</p><p class="con"><b>−</b> Cannot test hypotheses · explores only what is stated · potential for bias</p></div>
-    </div>
-    <p class="example"><b>Example</b>Quantitative: 60% of patients miss their scheduled appointments. Qualitative: interviews reveal they miss them because of transportation costs, work schedules, or fear of procedures.</p>
-    <p class="why"><b>Why both are needed</b>Numbers tell you <i>how much</i> or <i>how often</i>. Interviews tell you <i>why</i>. The two approaches are complementary: qualitative work explains quantitative findings and suggests what to measure next.</p>
+    <p class="prose">Anthropologic techniques to hear participants' views <b>without the investigator's bias</b>; patterns are then identified in the data.</p>
+    <ul class="bul">
+      <li><b>Techniques:</b> ethnographic observation · open-ended semistructured interviews · focus groups · key informant interviews</li>
+      <li><b>Role:</b> explains quantitative findings (numbers say <i>how many</i>, interviews say <i>why</i>); the two are complementary</li>
+      <li><b>Cons:</b> cannot test hypotheses · explores only what is stated · potential for bias</li>
+    </ul>
   </div>
 
   <div class="block" id="xs">
-    <h3>2 · Cross-sectional surveys <small>AKA prevalence survey</small></h3>
-    <p class="prose">A survey of a population at a <b>single point in time</b> or over a very short period. It can be done by trained interviewers at home, by telephone, or by mailed, emailed or web-based questionnaires. It <b>can identify associations but cannot reliably establish causation</b>.</p>
+    <h3>2 · Cross-sectional survey <small>AKA prevalence survey</small></h3>
+    <p class="prose">A survey of a population at a <b>single point in time</b> (or a very short period). Shows associations, <b>not causation</b>.</p>
     <div class="grid2">
-      <div class="card"><h4><span class="tag">Advantages</span>Good for</h4><ul class="bul"><li><b>Prevalence</b> of risk factors and of existing (prevalent) cases in a defined population: the <b>burden of disease</b></li><li><b>Current health status</b> and planning health services, including setting priorities for disease control: <b>baseline data</b></li><li>Fairly quick and easy; useful for hypothesis generation</li></ul></div>
-      <div class="card"><h4><span class="tag">Disadvantages</span>Weak at</h4><ul class="bul"><li>Exposure and disease are collected <b>simultaneously</b>, so the <b>temporal relationship</b> of cause and effect is unclear (E ⇄ O ?)</li><li>Biased toward <b>longer-lasting, milder</b> (indolent) cases</li><li>Rapidly fatal, severe cases are less likely to be found</li><li>Not good for hypothesis testing</li></ul></div>
+      <div class="card"><h4>Advantages</h4><ul class="bul"><li><b>Prevalence</b> of risk factors and disease (burden of disease)</li><li><b>Baseline data</b> for health status and planning services</li><li>Quick and easy</li></ul></div>
+      <div class="card"><h4>Disadvantages</h4><ul class="bul"><li>Exposure and disease collected <b>simultaneously</b>, so temporal order is unclear</li><li>Favors long-lasting, mild cases; misses rapidly fatal ones</li></ul></div>
     </div>
-    <div class="card key">
-      <h4>Neyman bias = late-look bias (= length bias in screening)</h4>
-      <p>A survey counts only the people who <i>have</i> the disease on the day you look. People with a severe, fast disease have already died or recovered, so they are missing. People with a mild, slow disease are still around to be counted. The survey therefore makes the disease look milder than it is.</p>
-      <p>In <b>screening programs</b> the same effect is called <b>length bias</b>. Screening tends to find less aggressive illnesses, because slow diseases stay in the detectable stage longer.</p>
-    </div>
-    <p class="why"><b>Why "prevalence" survey</b>Prevalence is everyone who has the disease right now, both old and new cases. A snapshot can count that. Incidence means <i>new</i> cases over a period, and a snapshot can't measure it because it doesn't follow anyone over time.</p>
+    <p class="why"><b>Neyman bias</b>= <b>late-look bias</b>: severe, fast-killing cases are gone before the survey, so mild cases are over-represented. In screening it's called <b>length bias</b>.</p>
   </div>
 
   <div class="block" id="eco">
-    <h3>3 · Cross-sectional ecological studies</h3>
-    <p class="prose">The <b>unit of analysis is a population</b>, not an individual. They relate how often a characteristic (e.g., smoking) and an outcome (e.g., lung cancer) occur <b>in the same geographic area</b>. They are useful for suggesting hypotheses, but <b>causal conclusions cannot be drawn</b>.</p>
+    <h3>3 · Cross-sectional ecological study</h3>
+    <p class="prose">The <b>unit of analysis is a population</b>, not an individual. Relates a characteristic and an outcome in the same area at one time (e.g., smoking prevalence vs lung cancer rate per city). Suggests hypotheses; <b>no causal conclusions</b>.</p>
     <div class="tbl"><table>
-      <thead><tr><th>Characteristic</th><th>Cross-sectional study (individual)</th><th>Cross-sectional ecological study</th></tr></thead>
+      <thead><tr><th></th><th>Cross-sectional (individual)</th><th>Cross-sectional ecological</th></tr></thead>
       <tbody>
-        <tr><th>Unit of analysis</th><td>Individual people</td><td>Entire populations or groups</td></tr>
-        <tr><th>Data collected</th><td>Each person's exposure and disease status</td><td>Aggregate exposure and disease data</td></tr>
-        <tr><th>Time</th><td>One point or period</td><td>One point or period</td></tr>
-        <tr><th>Comparison</th><td>Individuals within a population</td><td>Different populations or groups</td></tr>
-        <tr><th>Association</th><td>Individual-level</td><td>Population-level</td></tr>
-        <tr><th>Main limitation</th><td>Usually cannot establish temporality</td><td>Ecological fallacy; cannot infer individual-level associations</td></tr>
+        <tr><th>Unit</th><td>Individual people</td><td>Populations or groups</td></tr>
+        <tr><th>Data</th><td>Each person's exposure and disease</td><td>Aggregate data</td></tr>
+        <tr><th>Compares</th><td>Individuals</td><td>Populations</td></tr>
+        <tr><th>Limitation</th><td>No temporality</td><td>Ecological fallacy</td></tr>
       </tbody>
     </table></div>
-    <div class="two">
-      <div class="card"><h4><span class="tag">Individual-level data</span>"Do you smoke? Do you have lung cancer?"</h4>
-        <div class="tbl"><table><thead><tr><th>Participant</th><th>Smoking</th><th>Lung cancer</th></tr></thead><tbody><tr><td>1</td><td>Smoker</td><td>Yes</td></tr><tr><td>2</td><td>Nonsmoker</td><td>No</td></tr><tr><td>3</td><td>Smoker</td><td>No</td></tr><tr><td>4</td><td>Nonsmoker</td><td>Yes</td></tr></tbody></table></div>
-        <p>You can compare lung cancer between smokers and nonsmokers.</p></div>
-      <div class="card"><h4><span class="tag">Population-level data</span>One row per city</h4>
-        <div class="tbl"><table><thead><tr><th>City</th><th>Smoking prevalence</th><th>Lung cancer per 100,000</th></tr></thead><tbody><tr><td>Manila</td><td>30%</td><td>60</td></tr><tr><td>Quezon City</td><td>20%</td><td>40</td></tr><tr><td>Pasig</td><td>10%</td><td>20</td></tr></tbody></table></div>
-        <p>You can only compare cities. You don't know whether the people with cancer are the ones who smoke.</p></div>
-    </div>
-    <div class="card key">
-      <h4>Ecological fallacy</h4>
-      <p>An ecological study gives <b>no information</b> on whether the people who were exposed are the same people who got the disease, whether exposure or disease came first, or whether something else explains the link.</p>
-    </div>
-    <p class="why"><b>Why it's a fallacy</b>In the city table, Manila has the most smoking and the most lung cancer. But maybe in Manila the cancers are mostly in nonsmokers exposed to something else, like air pollution. Group averages can't tell you that. Concluding something about <i>individuals</i> from <i>group</i> data is the mistake.</p>
+    <p class="why"><b>Ecological fallacy</b>Group data can't tell you whether the exposed people are the same people who got the disease, which came first, or whether something else explains it.</p>
   </div>
 
   <div class="block" id="eco-long">
-    <h3>4 · Longitudinal ecological studies</h3>
-    <p class="prose">These use <b>ongoing surveillance</b> or frequently repeated cross-sectional surveys to measure <b>trends in disease rates over many years</b> in a defined population. Epidemiologists compare those trends with other changes in society, such as a new law, a vaccine program or a new food habit, to judge their impact. Important causal associations have been suggested this way.</p>
-    <div class="grid2">
-      <div class="card"><h4><span class="tag">Cross-sectional</span>Different groups, same time</h4><p>Group 1, Group 2 and Group 3 are compared at one moment.</p></div>
-      <div class="card"><h4><span class="tag">Longitudinal</span>Same group, over time</h4><p>Group 1 at Time 1 → Time 2 → Time 3.</p></div>
-    </div>
-    <p class="why"><b>Why longitudinal is a step up</b>Following the same population over time lets you see whether a change in exposure came <i>before</i> a change in disease rates. It is still population-level, though, so the ecological fallacy still applies.</p>
+    <h3>4 · Longitudinal ecological study</h3>
+    <p class="prose">Uses <b>ongoing surveillance</b> or repeated surveys to track <b>disease-rate trends over many years</b> in a population, compared with changes in society.</p>
+    <ul class="bul"><li><b>Cross-sectional:</b> different groups compared at the same time</li><li><b>Longitudinal:</b> the same group compared over time</li></ul>
   </div>
 </section>
 
 <!-- ================= WEEK 15A ================= -->
 <section class="unit" id="w15a">
   <div class="unit-head">
-    <span class="no">Week 15 · Chapter 5 · Lecture 2</span>
+    <span class="no">Week 15 · Chapter 5</span>
     <h2>Cohort, case-control &amp; nested case-control</h2>
-    <p>The two main analytic observational designs, which can generate <i>or</i> test hypotheses, and the 2×2 table each one uses.</p>
   </div>
 
   <div class="block" id="cohort">
-    <h3>Cohort studies <small>Exposure → Disease</small></h3>
+    <h3>Cohort study <small>Exposure → Disease</small></h3>
     <dl class="kv">
       <dt>Classification</dt><dd>Analytic, observational, longitudinal</dd>
-      <dt>Objective</dt><dd>Show that the probability of disease is <b>greater in the exposed</b> group than in the unexposed group</dd>
-      <dt>Population</dt><dd>2 groups, both <b>free of the disease</b> at the start: <span class="ex">exposed</span> and <span class="ex">unexposed</span></dd>
-      <dt>Used to</dt><dd>(1) identify possible causes of disease; (2) quantify the sensitivity and specificity of screening, diagnostic or laboratory tests</dd>
+      <dt>Objective</dt><dd>Show disease is <b>more probable in the exposed</b> than the unexposed</dd>
+      <dt>Population</dt><dd><span class="ex">Exposed</span> and <span class="ex">unexposed</span> groups, both <b>free of the disease</b> at the start</dd>
+      <dt>Used to</dt><dd>Identify causes of disease; quantify sensitivity and specificity of tests</dd>
     </dl>
-    <p class="prose">A <b>cohort</b> is a clearly identified group of people to be studied. Groups are <b>defined by exposure</b> and <b>followed for outcomes</b>, to see who develops the disease and whether the risk factor predicts it.</p>
-    <p class="why"><b>Why everyone must start disease-free</b>The study measures <i>new</i> cases (incidence). If someone already had the disease at the start, you couldn't say the exposure came first.</p>
-
+    <p class="prose"><b>Cohort</b> = a clearly identified group of people. Grouped by <b>exposure</b>, then followed for <b>outcomes</b>.</p>
     <div class="grid2">
-      <div class="card"><h4><span class="tag">Type 1</span>Prospective (longitudinal) cohort</h4>
-        <p>Assemble cohorts <b>in the present</b>, collect baseline data on current risk factors, then collect outcome data <b>in the future</b>, sometimes for many years.</p>
-        <p class="pro"><b>+</b> Investigator can control and standardize data collection and check outcome events · estimates are <b>true (absolute) risks</b> · can look at <b>multiple effects of one exposure</b></p>
-        <p class="con"><b>−</b> Only risk factors defined at the start can be used · higher cost · dropouts (loss to follow-up) · long wait if the latency between exposure and outcome is long</p></div>
-      <div class="card"><h4><span class="tag">Type 2</span>Retrospective cohort</h4>
-        <p>Use <b>historical data</b> to define a risk group from past exposures, then follow members <b>up to the present</b> to see what outcomes have occurred. Cuts the time and cost of a prospective cohort.</p>
-        <p class="pro"><b>+</b> Same advantages as a prospective cohort</p>
-        <p class="con"><b>−</b> Can't monitor and control how the data were collected, because the records already exist</p></div>
+      <div class="card"><h4>Prospective cohort</h4><p>Assembled <b>now</b>, followed into the <b>future</b>.</p>
+        <p class="pro"><b>+</b> Controlled, standardized data · true (absolute) risk · many effects of one exposure</p>
+        <p class="con"><b>−</b> Only risk factors defined at the start · costly · dropouts · long wait if latency is long</p></div>
+      <div class="card"><h4>Retrospective cohort</h4><p>Uses <b>historical data</b> on past exposure, followed up to the <b>present</b>. Cheaper and faster.</p>
+        <p class="pro"><b>+</b> Same as prospective</p>
+        <p class="con"><b>−</b> Can't monitor or control how data were collected</p></div>
     </div>
-    <p class="why"><b>Why "retrospective" is still a cohort</b>What makes a cohort is the direction of logic: you <i>group by exposure</i> and then <i>look for disease</i>. A retrospective cohort just does that on old records. A case-control study is the reverse: it groups by disease and looks for exposure.</p>
   </div>
 
   <div class="block" id="cc">
-    <h3>Case-control studies <small>Exposure ← Disease</small></h3>
+    <h3>Case-control study <small>Exposure ← Disease</small></h3>
     <dl class="kv">
       <dt>Classification</dt><dd>Analytic, observational, retrospective</dd>
-      <dt>Objective</dt><dd>Show that the probability of <b>exposure is greater</b> in the group with the disease than in the group without it</dd>
-      <dt>Population</dt><dd>2 groups: <span class="dx">cases</span> (with the disease) and <span class="dx">controls</span> (without the disease)</dd>
-      <dt>Used to</dt><dd>(1) identify risk, protective or prognostic factors; (2) describe the natural history of a disease; (3) predict the number of new cases in a population over time</dd>
+      <dt>Objective</dt><dd>Show <b>exposure is more probable</b> in those with the disease than without</dd>
+      <dt>Population</dt><dd><span class="dx">Cases</span> (with disease) and <span class="dx">controls</span> (without)</dd>
+      <dt>Used to</dt><dd>Identify risk, protective or prognostic factors; describe natural history; predict new cases over time</dd>
     </dl>
-    <p class="prose">The investigator selects cases and controls <b>by outcome</b>, then compares how often each group was <b>exposed in the past</b> to possible risk factors. It estimates the <b>odds ratio</b>.</p>
+    <p class="prose">Groups chosen by <b>outcome</b>, then asked about <b>past exposure</b>. Estimates the <b>odds ratio</b>.</p>
     <div class="grid2">
       <div class="card"><h4>Pros and cons</h4>
-        <p class="pro"><b>+</b> Quick · inexpensive · best when the disease is <b>rare (prevalence &lt; 1%)</b></p>
-        <p class="con"><b>−</b> <b>Recall bias</b> · temporal relationship may be hard to establish · information on risk factors and confounders may not be available</p></div>
-      <div class="card"><h4>Where cases and controls come from</h4>
-        <p><b>Cases:</b> cohort studies, hospitals, population disease registries, occupational groups, insurance companies</p>
-        <p><b>Controls:</b> probability samples of the source population that gave rise to the cases; patients from the same institution with <i>unrelated</i> conditions; neighbors; friends, associates, siblings</p></div>
+        <p class="pro"><b>+</b> Quick · inexpensive · for <b>rare diseases (prevalence &lt; 1%)</b></p>
+        <p class="con"><b>−</b> <b>Recall bias</b> · unclear temporal relationship · data on risk factors/confounders may be missing</p></div>
+      <div class="card"><h4>Sources</h4>
+        <p><b>Cases:</b> cohort studies, hospitals, disease registries, occupational groups, insurance companies</p>
+        <p><b>Controls:</b> sample of the source population · same-institution patients with unrelated conditions · neighbors · friends, associates, siblings</p></div>
     </div>
-    <p class="why"><b>Why recall bias</b>Cases have been thinking hard about what might have made them sick, so they remember past exposures more thoroughly than healthy controls do. That makes exposure look more common in cases even when it isn't.</p>
-    <p class="why"><b>Why it suits rare diseases</b>If a disease affects 1 in 10,000 people, a cohort would need hundreds of thousands of people to get enough cases. A case-control study simply finds the cases that already exist, for example in a hospital or registry.</p>
-    <p class="why"><b>Why controls must come from the same source population</b>Controls stand in for "what exposure looks like in people who could have become cases". If they come from a different kind of population, any difference in exposure might be due to the population, not the disease.</p>
   </div>
 
   <div class="block" id="twobytwo">
-    <h3>The 2×2 table and its measures</h3>
-    <p class="prose">Both designs put their data in the same 2×2 table with cells <b>a, b, c, d</b>. The difference is which totals are fixed by the design.</p>
+    <h3>2×2 table and measures</h3>
     <div class="two">
       <div class="card">
-        <h4><span class="tag">Cohort</span>Rows are fixed (n₁ exposed, n₂ unexposed)</h4>
+        <h4><span class="tag">Cohort</span>Risk and relative risk</h4>
         <div style="overflow-x:auto"><table class="tt">
           <tr><td class="blank"></td><th class="hd">Disease +</th><th class="hd">Disease −</th><th class="tot">Total</th></tr>
-          <tr><th class="hx">Exposed</th><td class="cell">a</td><td class="cell">b</td><td class="tot">n₁ = a+b</td></tr>
-          <tr><th class="hx">Unexposed</th><td class="cell">c</td><td class="cell">d</td><td class="tot">n₂ = c+d</td></tr>
+          <tr><th class="hx">Exposed</th><td class="cell">a</td><td class="cell">b</td><td class="tot">n₁</td></tr>
+          <tr><th class="hx">Unexposed</th><td class="cell">c</td><td class="cell">d</td><td class="tot">n₂</td></tr>
         </table></div>
-        <div class="formula">Risk (exposed) = a / (a+b)<br>Risk (unexposed) = c / (c+d)</div>
-        <div class="formula">Relative risk RR = <span class="frac"><span>a / (a+b)</span><span>c / (c+d)</span></span></div>
+        <div class="formula">RR = <span class="frac"><span>a / (a+b)</span><span>c / (c+d)</span></span></div>
         <div class="formula">Risk difference = a/(a+b) − c/(c+d)</div>
       </div>
       <div class="card">
-        <h4><span class="tag">Case-control</span>Columns are fixed (m₁ cases, m₂ controls)</h4>
+        <h4><span class="tag">Case-control</span>Odds ratio</h4>
         <div style="overflow-x:auto"><table class="tt">
           <tr><td class="blank"></td><th class="hd">Cases</th><th class="hd">Controls</th></tr>
           <tr><th class="hx">Exposed</th><td class="cell">a</td><td class="cell">b</td></tr>
           <tr><th class="hx">Unexposed</th><td class="cell">c</td><td class="cell">d</td></tr>
           <tr><th class="tot">Total</th><td class="tot">m₁</td><td class="tot">m₂</td></tr>
         </table></div>
-        <div class="formula">Odds ratio OR = <span class="frac"><span>a × d</span><span>b × c</span></span> = <span class="frac"><span>a / c</span><span>b / d</span></span></div>
-        <p style="font-size:.92rem">a/c = odds of exposure among cases · b/d = odds of exposure among controls</p>
+        <div class="formula">OR = <span class="frac"><span>a × d</span><span>b × c</span></span></div>
       </div>
     </div>
-    <p class="why"><b>Why a case-control study can't give risk</b>The investigator chose how many cases and controls to take, for example 100 and 100. So the share of people with the disease in the table is set by the investigator, not by nature, and a/(a+b) means nothing. What <i>is</i> real is the odds of exposure within each column, so you compare those. That is the odds ratio. A cohort lets nature decide who gets sick, so a/(a+b) is a true risk. That is why only cohorts give absolute risk.</p>
-    <div class="tbl"><table>
-      <thead><tr><th>RR or OR value</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><th>= 1</th><td>No association: exposure doesn't change risk or odds</td></tr>
-        <tr><th>&gt; 1</th><td>Exposure is a <b>risk factor</b> (more disease with exposure)</td></tr>
-        <tr><th>&lt; 1</th><td>Exposure is <b>protective</b> (less disease with exposure)</td></tr>
-      </tbody>
-    </table></div>
-    <p class="example"><b>Slide example</b>A case-control study of smoking and lung cancer, with 100 cases and 100 controls, found OR = 4.5. Meaning: <b>smokers have 4.5 times the odds of having lung cancer compared with non-smokers.</b> Say "odds", not "risk", because the design can't measure risk.</p>
+    <ul class="bul">
+      <li><b>RR or OR = 1</b>: no association · <b>&gt; 1</b>: risk factor · <b>&lt; 1</b>: protective</li>
+      <li>Only cohorts give <b>absolute risk</b>; case-control gives only the <b>odds ratio</b>, because the investigator fixes how many cases and controls there are.</li>
+      <li><b>Slide example:</b> OR = 4.5 means smokers have <b>4.5 times the odds</b> of lung cancer compared with non-smokers.</li>
+    </ul>
   </div>
 
   <div class="block" id="nested">
-    <h3>Nested case-control studies</h3>
+    <h3>Nested case-control study</h3>
     <ol class="num">
-      <li>A <b>cohort</b> of participants is assembled. Initial data, and often serum, urine or other specimens, are collected through interviews, physical exams, etc.</li>
-      <li>Participants are <b>followed</b> to see who develops the outcome.</li>
-      <li>Those who develop the condition become the <span class="dx">cases</span>. A subgroup of those who don't becomes the <span class="dx">controls</span>. This case-control study is "nested" inside the cohort.</li>
+      <li>A <b>cohort</b> is assembled (interviews, exams, stored specimens).</li>
+      <li>Participants are <b>followed</b> for the outcome.</li>
+      <li>Those who develop it = <span class="dx">cases</span>; a subgroup who don't = <span class="dx">controls</span>.</li>
     </ol>
-    <div class="card key"><h4>Case-cohort study</h4><p>Also begins with a cohort, but the <b>controls are identified before any cases develop</b>.</p></div>
-    <p class="why"><b>Why nest it</b>Stored specimens can be expensive to test. Instead of testing everyone in the cohort, you test only the cases and a sample of controls. And because the exposure data and specimens were collected <i>before</i> anyone got sick, there is no recall bias and the time order is clear.</p>
+    <p class="why"><b>Case-cohort</b>Also starts from a cohort, but <b>controls are chosen before any cases develop</b>.</p>
     <div class="tbl"><table>
       <thead><tr><th></th><th>Cohort</th><th>Case-control</th><th>Nested case-control</th></tr></thead>
       <tbody>
-        <tr><th>Groups chosen by</th><td>Exposure</td><td>Disease</td><td>Disease, inside a cohort</td></tr>
-        <tr><th>Direction</th><td>E → D</td><td>E ← D</td><td>E collected first, cases found later</td></tr>
-        <tr><th>Measure</th><td>Risk, RR, risk difference</td><td>Odds ratio</td><td>Odds ratio</td></tr>
-        <tr><th>Best for</th><td>Rare exposures, many outcomes</td><td>Rare diseases, many exposures</td><td>Costly tests on stored specimens</td></tr>
-        <tr><th>Main weakness</th><td>Time, cost, loss to follow-up</td><td>Recall bias, choice of controls</td><td>Needs an existing cohort</td></tr>
+        <tr><th>Chosen by</th><td>Exposure</td><td>Disease</td><td>Disease, inside a cohort</td></tr>
+        <tr><th>Measure</th><td>Risk, RR</td><td>Odds ratio</td><td>Odds ratio</td></tr>
+        <tr><th>Best for</th><td>Rare exposures</td><td>Rare diseases</td><td>Costly tests on stored specimens</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -701,119 +645,77 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 <!-- ================= WEEK 15B ================= -->
 <section class="unit" id="w15b">
   <div class="unit-head">
-    <span class="no">Week 15 · Chapter 5 · Lecture 3 (asynchronous)</span>
+    <span class="no">Week 15 · Chapter 5</span>
     <h2>Experimental designs for testing hypotheses</h2>
-    <p>The investigator assigns the intervention. This section covers the characteristics of experiments, how they are classified, RCTs with individuals or clusters, clinical vs field trials, and the steps of a randomized blinded trial.</p>
   </div>
 
   <div class="block">
-    <h3>What makes a study experimental</h3>
-    <div class="grid2">
-      <div class="card"><h4><span class="tag">Observational</span>Researcher observes</h4><p>Existing exposures and outcomes, without deliberately assigning an intervention. Designs: descriptive or analytical (cross-sectional, cohort, ecological).</p></div>
-      <div class="card"><h4><span class="tag">Experimental</span>Researcher assigns</h4><p>Deliberately introduces or assigns an intervention and evaluates its effect. Designs: randomized controlled trials, field trials, community intervention trials.</p></div>
-    </div>
+    <h3>Experimental studies</h3>
+    <p class="prose">The investigator <b>deliberately introduces or assigns an intervention</b> to see its effect on an outcome (vs observational: just observes existing exposures).</p>
     <ul class="bul">
-      <li>Examines the relationship between predictor and outcome variables; subjects are followed over time.</li>
-      <li>The researcher administers or withholds a factor (assigns, adds or removes variables) to see how the dependent variable is affected.</li>
-      <li>Three variables: <b>independent</b> (what you assign), <b>dependent</b> (the outcome) and <b>extraneous or confounding</b> (everything else that could affect the outcome).</li>
-      <li>The <b>best design to control for confounding</b>; recommended for testing <b>treatment efficacy</b>.</li>
-      <li>Major advantage: <b>strength of causal inference</b>.</li>
+      <li>Subjects followed over time; the researcher administers or withholds a factor</li>
+      <li>Variables: <b>independent</b>, <b>dependent</b>, <b>extraneous/confounding</b></li>
+      <li><b>Best design to control confounding</b>; for testing <b>treatment efficacy</b>; strongest <b>causal inference</b></li>
     </ul>
-    <div class="card key"><h4>5 characteristics of an experimental design</h4>
-      <ol class="num"><li>Analytic</li><li>Longitudinal</li><li>Manipulation of the independent variable</li><li>Randomization (random allocation)</li><li>Comparison group</li></ol></div>
-    <p class="why"><b>Why it gives the strongest causal evidence</b>Manipulation means the investigator, not the participant, decides who is exposed. Randomization makes the groups alike in everything else. Having a comparison group shows what would have happened without the intervention. With all three, the intervention is the only planned difference left.</p>
-    <p class="example"><b>Slide example</b>A study of silver nanoparticles (AgNP) asks: Is there a significant difference in antihyperglycemic activity among AgNP concentrations (25%, 50%, 75%, 100%)? Between AgNP and metformin? Which concentration works in vivo, and which is optimal? The concentrations are the manipulated independent variable, blood glucose is the dependent variable, and metformin is the comparison group.</p>
+    <p class="why"><b>5 characteristics</b>Analytic · longitudinal · manipulation of the independent variable · randomization · comparison group</p>
   </div>
 
   <div class="block">
-    <h3>Classification of experimental designs</h3>
-    <div class="grid2">
-      <div class="card"><h4><span class="tag">1 · By type of exposure</span>Therapeutic vs intervention / prophylactic</h4>
-        <p><b>Therapeutic:</b> participants already have the disease; tests the efficacy of a new drug.</p>
-        <p><b>Intervention / prophylactic:</b> a product added to an ongoing treatment plan, or a measure tested for how well it <i>prevents</i> disease.</p></div>
-      <div class="card"><h4><span class="tag">2 · By how the effect is compared</span>Between-group vs within-group</h4>
-        <p><b>Between-group:</b> two or more groups get different interventions, and outcomes are compared between them. <i>Group A gets a new antibiotic, Group B the standard one; recovery rates are compared.</i></p>
-        <p><b>Within-group:</b> a single group is measured <b>before and after</b>, so each person is their own control. <i>Blood pressure before and after a lifestyle program.</i></p></div>
-    </div>
-    <p class="why"><b>Why "own control" helps</b>In a within-group design, age, genes and habits are identical before and after, because it's the same person. That removes a lot of variation. The weakness is that anything else that changed over the same period (season, other news, simply being in a study) also shows up as an "effect".</p>
-    <h4>By unit of analysis <small style="font:400 .78rem var(--f-mono); color:var(--muted)">examples from the slides: Leptospira around the University Belt, Manila</small></h4>
+    <h3>Classification</h3>
+    <dl class="kv">
+      <dt>By exposure</dt><dd><b>Therapeutic</b>: people already have the disease (new drug efficacy). <b>Intervention / prophylactic</b>: added to ongoing treatment, or prevents disease.</dd>
+      <dt>By comparison</dt><dd><b>Between-group</b>: 2+ groups get different interventions (e.g., new vs standard antibiotic). <b>Within-group</b>: one group measured before and after; each person is their own control.</dd>
+    </dl>
     <div class="tbl"><table>
-      <thead><tr><th>Level</th><th>Unit analyzed</th><th>Example</th></tr></thead>
+      <thead><tr><th>Unit of analysis</th><th>What is analyzed</th></tr></thead>
       <tbody>
-        <tr><th>Individual</th><td>Each person, animal, sample or object</td><td>Each stagnant-water sample tested separately for <i>Leptospira</i></td></tr>
-        <tr><th>Group (cluster)</th><td>Groups, not individuals</td><td>Prevalence compared between flood-prone and non-flood-prone clusters of sites</td></tr>
-        <tr><th>Organizational</th><td>Organizations, companies, hospitals, institutions</td><td>Each university campus treated as one unit</td></tr>
-        <tr><th>Community</th><td>Communities, cities, regions, populations</td><td>Spatial distribution across barangays to find communities at higher risk</td></tr>
-        <tr><th>Multilevel (hierarchical)</th><td>More than one level at once</td><td>Samples (sample level) within sites (site level) within barangays (community level)</td></tr>
+        <tr><th>Individual</th><td>Each person, animal or sample</td></tr>
+        <tr><th>Group (cluster)</th><td>Groups, not individuals</td></tr>
+        <tr><th>Organizational</th><td>Hospitals, companies, institutions</td></tr>
+        <tr><th>Community</th><td>Communities, cities, regions</td></tr>
+        <tr><th>Multilevel</th><td>More than one level at once</td></tr>
       </tbody>
     </table></div>
   </div>
 
   <div class="block" id="rct">
-    <h3>Randomized controlled trials: individual vs cluster</h3>
+    <h3>Randomized controlled trials</h3>
     <div class="grid2">
-      <div class="card"><h4><span class="tag">Individual RCT</span>Each person is randomized</h4>
-        <p>An experiment in humans to evaluate the benefits of a therapy. The investigator assigns participants to treatment or control and keeps control of the intervention.</p>
-        <p><b>Why randomize?</b></p>
-        <ul class="bul"><li><b>Create comparable groups</b>, so the assigned treatment is the only planned difference</li><li><b>Balance prognostic factors</b>, both known and unknown (age, severity, …)</li><li><b>Strengthen causal evidence</b>, because the comparison is fair</li></ul>
-        <p><b>Setting:</b> hospitals or outpatient clinics, with strict eligibility criteria. These can limit <b>external validity</b> (generalizability).</p>
-        <p class="example"><b>Example</b>A new antihypertensive vs standard care: eligible patients are randomly assigned, then blood pressure is compared.</p></div>
-      <div class="card"><h4><span class="tag">Cluster RCT</span>Whole groups are randomized</h4>
-        <p>Intact groups such as schools, clinics, villages or barangays are randomized to the intervention or usual care.</p>
-        <p><b>When useful?</b></p>
-        <ul class="bul"><li><b>Group-level intervention</b>: the program is delivered to a whole school, village, workplace or clinic</li><li><b>Reduce contamination</b>: people in one setting share information, so randomizing individuals is impractical</li><li><b>Practical implementation</b>: easier to roll out to a whole group</li></ul>
-        <p><b>Key analysis point:</b> people in the same cluster are more alike than people in different clusters (<b>intra-cluster correlation</b>). Treating them as fully independent gives <b>overly precise</b> results.</p>
-        <p class="example"><b>Example</b>Barangays, not residents, are randomly assigned to a dengue-prevention education program or usual health education.</p></div>
+      <div class="card"><h4>Individual RCT</h4>
+        <p>Individuals are randomized to treatment or control; usually in hospitals or clinics.</p>
+        <p><b>Why randomize:</b> comparable groups · balances known <i>and unknown</i> prognostic factors · stronger causal evidence</p>
+        <p class="con"><b>−</b> Strict eligibility limits <b>external validity</b></p></div>
+      <div class="card"><h4>Cluster RCT</h4>
+        <p><b>Whole groups</b> (schools, clinics, barangays) are randomized.</p>
+        <p><b>Use when:</b> group-level intervention · to reduce contamination · easier to implement</p>
+        <p><b>Note:</b> must account for <b>intra-cluster correlation</b></p></div>
     </div>
-    <p class="why"><b>Why randomization balances unknown factors</b>You can match groups on age or sex by hand, but only for factors you know about. A coin flip doesn't know anyone's genes, diet or attitude. So with enough people, every factor, measured or not, ends up spread about evenly between the groups.</p>
-    <p class="why"><b>Why "contamination" matters</b>If neighbors in the same barangay are split between program and no program, the control neighbors will hear the dengue tips anyway. The groups become more alike and the program's effect looks smaller than it really is. Randomizing whole barangays keeps the groups separate.</p>
-  </div>
-
-  <div class="block">
-    <h3>Clinical trials vs field trials</h3>
     <div class="tbl"><table>
       <thead><tr><th></th><th>Clinical trial</th><th>Field trial</th></tr></thead>
       <tbody>
-        <tr><th>Setting</th><td>Health facilities</td><td>Outside clinical settings</td></tr>
-        <tr><th>Participants</th><td>Patients in hospitals or outpatient clinics</td><td>People living at home; mostly <b>preventive</b> trials</td></tr>
-        <tr><th>Inclusion / exclusion</th><td>More stringent</td><td>Less stringent</td></tr>
-        <tr><th>External validity</th><td>More problems; limited generalizability</td><td>Fewer problems; less limited generalizability</td></tr>
-        <tr><th>Randomization</th><td>By individuals</td><td>By groups (clusters)</td></tr>
+        <tr><th>Setting</th><td>Health facilities (patients)</td><td>Outside clinics (people at home); mostly preventive</td></tr>
+        <tr><th>Criteria</th><td>More stringent</td><td>Less stringent</td></tr>
+        <tr><th>Generalizability</th><td>More limited</td><td>Less limited</td></tr>
+        <tr><th>Randomized by</th><td>Individuals</td><td>Groups (clusters)</td></tr>
       </tbody>
     </table></div>
-    <p class="why"><b>Why strict criteria hurt generalizability</b>Strict criteria give a clean, uniform group, which makes the effect easier to see. But real patients are older, sicker and take other drugs, so the result may not apply to them. Field trials take people roughly as they are, so their results carry over better.</p>
   </div>
 
   <div class="block">
     <h3>Steps in a randomized blinded trial</h3>
     <ol class="num">
-      <li><b>Select the sample</b> (assemble the cohort): <b>inclusion criteria</b> are what a participant must have; <b>exclusion criteria</b> are what disqualifies them; plus the sampling design.</li>
-      <li><b>Measure baseline variables and randomize</b>: characterize the cohort and measure the outcome variable at the start.
-        <ul class="bul" style="margin-top:.3rem"><li><b>Dichotomous outcome</b> (yes/no): the outcome is not present at the start, and you count who develops it.</li><li><b>Continuous outcome</b> (e.g., blood pressure): you compare the <i>change</i> between measurements from one group to the other.</li></ul></li>
-      <li><b>Apply the interventions with blinding</b>: blinding keeps participants from knowing things that could taint results. Randomization handles confounders present <i>at</i> randomization. Blinding protects against <b>post-randomization confounding</b>, meaning unintended extra interventions during follow-up.</li>
-      <li><b>Choose the treatment and comparison</b>: pick the drug, dose or health-education procedure among promising options, favoring one that makes the results generalizable. The comparison group should get no active treatment, ideally an identical <b>placebo</b> (a substance with no physical effect) so blinding works.</li>
-      <li><b>Follow up the cohorts (assure compliance)</b>: monitor adherence. The intervention's effect is reduced to the degree that subjects fail to comply, and its credibility depends on how many finish the course.</li>
-      <li><b>Measure outcome variables</b> accurately and precisely. <b>Continuous</b> outcomes give more power with a smaller sample (compare means with a <b>t-test</b>). For <b>dichotomous</b> outcomes, power depends on the number of events (compare proportions with a <b>chi-square</b> test).</li>
+      <li><b>Select the sample</b>: inclusion criteria (must have), exclusion criteria (disqualifies), sampling design</li>
+      <li><b>Measure baseline variables, then randomize</b>: dichotomous outcome (yes/no) or continuous outcome (change over time)</li>
+      <li><b>Apply interventions with blinding</b>: blinding prevents <b>post-randomization confounding</b></li>
+      <li><b>Choose treatment and comparison group</b>: comparison gets an identical <b>placebo</b></li>
+      <li><b>Follow up and assure compliance</b>: the effect shrinks as compliance drops</li>
+      <li><b>Measure outcomes</b>: continuous → <b>t-test</b> (more power, smaller sample); dichotomous → <b>chi-square</b></li>
     </ol>
-    <p class="note"><b>Slide note</b>The slides label two steps "Applying interventions" (blinding, then choice of treatment and comparison group). They are shown above as steps 3 and 4.</p>
-    <p class="why"><b>Why blinding is needed even after randomization</b>Randomization makes the groups equal at the start. But if a patient knows they got the placebo, they might quietly take another remedy. And if a doctor knows who got the new drug, they might watch those patients more closely. Both create differences <i>after</i> randomization. Blinding stops that.</p>
-    <p class="why"><b>Why continuous outcomes need fewer people</b>A measured number like mmHg tells you <i>how much</i> each person changed, so every participant adds information. A yes/no outcome only adds information when someone actually has the event, so you need enough events, which usually means many more people.</p>
-    <div class="card">
-      <h4>Special types of randomized blinded designs</h4>
-      <p style="color:var(--muted); font-size:.88rem">The slides list the names only. The one-line explanations are standard definitions added here to help you remember them.</p>
-      <ul class="bul">
-        <li><b>Run-in design</b>: before randomization, everyone goes through a short trial period (often on placebo). Only those who adhere are randomized, which improves compliance.</li>
-        <li><b>Factorial design</b>: tests two or more interventions at once. For example, groups get A, B, both, or neither (a 2×2 design).</li>
-        <li><b>Randomization of matched pairs</b>: participants are paired on key traits (age, severity), and one of each pair is randomly given the treatment.</li>
-        <li><b>Pre-randomization</b>: participants are randomized <i>before</i> consent is asked, and consent is then sought for the assigned arm.</li>
-        <li><b>Group randomization</b>: whole groups are randomized (the cluster RCT above).</li>
-      </ul>
-    </div>
+    <p class="why"><b>Special types</b>Run-in · factorial · randomized matched pairs · pre-randomization · group randomization</p>
     <div class="grid2">
-      <div class="card"><h4><span class="tag">Advantages</span>Experimental designs</h4><ul class="bul"><li>Evaluate new potential therapies or tests</li><li>The only test to diagnose some medical problems</li><li>Give better, stronger answers than observational studies</li></ul></div>
-      <div class="card"><h4><span class="tag">Disadvantages</span>Experimental designs</h4><ul class="bul"><li>Expensive</li><li>May be unethical or impossible (you can't assign a harmful exposure)</li><li>Don't produce immediate differences between exposed and unexposed groups</li><li>Impractical for some rare diseases, because subjects are unwilling to participate</li></ul></div>
+      <div class="card"><h4>Advantages</h4><ul class="bul"><li>Evaluates new therapies or tests</li><li>Only test for some medical problems</li><li>Stronger answers than observational studies</li></ul></div>
+      <div class="card"><h4>Disadvantages</h4><ul class="bul"><li>Expensive</li><li>May be unethical or impossible</li><li>No immediate differences between groups</li><li>Impractical for some rare diseases</li></ul></div>
     </div>
-    <p class="why"><b>Why "unethical" keeps coming up</b>To test whether smoking causes cancer experimentally, you would have to assign people to smoke. You can only randomize an exposure you believe could help, or at least won't harm. That is why harmful exposures are studied with cohort and case-control designs instead.</p>
   </div>
 </section>
 
@@ -821,43 +723,31 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 <section class="unit" id="w16">
   <div class="unit-head">
     <span class="no">Week 16 · Chapter 3</span>
-    <h2>Epidemiologic surveillance &amp; outbreak investigation</h2>
-    <p>How the health system watches for disease, and the 7 steps to follow when an outbreak happens.</p>
+    <h2>Surveillance &amp; outbreak investigation</h2>
   </div>
 
   <div class="block" id="surv">
     <h3>Disease surveillance</h3>
-    <p class="prose"><b>Surveillance</b> is the entire process of <b>collecting, analyzing, interpreting and reporting</b> data on the incidence of death, diseases and injuries and the prevalence of certain conditions. It is considered the <b>foundation of disease control efforts</b>.</p>
-    <div class="grid3">
-      <div class="card"><h4><span class="tag">Local</span>CESU / MESU</h4><p>City and Municipal Epidemiology and Surveillance Units: monitor and report cases and manage outbreaks within their area.</p></div>
-      <div class="card"><h4><span class="tag">Regional</span>CHD → RESU</h4><p>Center for Health Development, through the Regional Epidemiology and Surveillance Units.</p></div>
-      <div class="card"><h4><span class="tag">National</span>DOH → Epidemiology Bureau</h4><p>The Department of Health, through the Epidemiology Bureau.</p></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h4><span class="tag">Method A</span>Passive surveillance</h4>
-        <p>Providers, hospitals, clinics and labs <b>routinely report</b> cases to public health authorities. It relies on facilities to submit reports.</p>
-        <p class="pro"><b>+</b> Less expensive; common for routine monitoring</p>
-        <p class="con"><b>−</b> Some cases go unreported</p>
-        <p class="example"><b>Example</b>A physician diagnoses measles and calls the local health department to report it.</p></div>
-      <div class="card"><h4><span class="tag">Method B</span>Active surveillance</h4>
-        <p>Public health authorities <b>reach out</b> to hospitals, labs and providers through weekly calls, electronic messages or personal visits.</p>
-        <p class="pro"><b>+</b> More complete and timely data</p>
-        <p class="con"><b>−</b> More expensive and labor-intensive</p>
-        <p class="example"><b>Example</b>The Municipal Health Office sees dengue rising in a barangay and sends a team into the community to look for more cases instead of waiting for reports.</p></div>
-    </div>
-    <p class="why"><b>Why passive misses cases</b>Busy clinicians forget to report, or don't know a disease is reportable. And people who never visit a clinic are never counted. Active surveillance closes the gap by going out to look, but that costs staff time.</p>
-    <div class="card key"><h4>6 major functions of surveillance</h4>
-      <ol class="num"><li>Establish baseline data</li><li>Evaluate time trends</li><li>Identify and document outbreaks</li><li>Evaluate public health and disease interventions</li><li>Set disease control priorities</li><li>Study changing patterns of disease</li></ol></div>
-    <p class="why"><b>Why baseline comes first</b>You can only say there are "more cases than expected" if you know what "expected" is. Surveillance data from normal times give that expected level, and every other function depends on it.</p>
+    <p class="prose"><b>Surveillance</b> = collecting, analyzing, interpreting and reporting data on deaths, diseases and injuries. It is the <b>foundation of disease control</b>.</p>
+    <p class="prose"><b>Agencies:</b> local CESU/MESU → regional CHD via RESU → DOH Epidemiology Bureau</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Passive</th><th>Active</th></tr></thead>
+      <tbody>
+        <tr><th>How</th><td>Facilities and labs <b>routinely report</b> to health authorities</td><td>Authorities <b>reach out</b> (calls, visits) to collect data</td></tr>
+        <tr><th>Pro</th><td>Cheaper; routine monitoring</td><td>More complete and timely</td></tr>
+        <tr><th>Con</th><td>Cases go unreported</td><td>Expensive, labor-intensive</td></tr>
+      </tbody>
+    </table></div>
+    <p class="why"><b>6 functions</b>Baseline data · time trends · identify outbreaks · evaluate interventions · set control priorities · study changing patterns</p>
   </div>
 
   <div class="block" id="outbreak">
     <h3>Outbreak vs epidemic</h3>
-    <div class="grid2">
-      <div class="card"><h4>Outbreak</h4><p>More cases than expected <b>in a given area or among a specific group</b> over a particular period. The Dictionary of Epidemiology defines it as an epidemic limited to a localized increase, e.g., a village, town or closed institution.</p></div>
-      <div class="card"><h4>Epidemic</h4><p>More cases than expected over a <b>larger area</b> than an outbreak. Some epidemiologists use it for larger numbers of people over a wide geographic area.</p></div>
-    </div>
-    <p class="prose"><b>Goal of an investigation:</b> discover and correct the recent changes so the balance can be restored and the epidemic controlled.</p>
+    <dl class="kv">
+      <dt>Outbreak</dt><dd>More cases than expected in a <b>specific area or group</b> (localized: village, town, institution)</dd>
+      <dt>Epidemic</dt><dd>More cases than expected over a <b>larger area</b></dd>
+    </dl>
+    <p class="prose"><b>Goal:</b> find and correct recent changes so the epidemic is controlled.</p>
     <ol class="stepper">
       <li><a href="#s1">Establish the diagnosis</a></li>
       <li><a href="#s2">Establish the case definition</a></li>
@@ -871,41 +761,40 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 
   <div class="block" id="s1">
     <div class="stephead"><span class="sn">1</span><h3>Establish the diagnosis</h3></div>
-    <p class="prose">Before declaring an outbreak, confirm that the reported disease really is the suspected disease.</p>
-    <p class="example"><b>Slide example</b>A North Carolina health department got panicked calls about smallpox. The investigating physician found a typical case of <b>chickenpox</b> in a young child. The mother didn't speak English well, and neighbors heard "pox" and panicked. A correct diagnosis stopped the "outbreak".</p>
-    <p class="why"><b>Why this is step 1</b>Every later step builds on the diagnosis: the case definition, the lab tests, the control measures. If the diagnosis is wrong, all of that effort is wasted, or it causes panic for nothing.</p>
+    <p class="prose">Confirm the reported disease really is the suspected disease (e.g., a "smallpox" scare that was actually chickenpox).</p>
   </div>
 
   <div class="block" id="s2">
-    <div class="stephead"><span class="sn">2</span><h3>Establish the epidemiologic case definition</h3></div>
-    <p class="prose">A <b>case definition</b> is a list of specific criteria used to decide whether a person has the disease of concern. It sets <b>consistent criteria</b> and lets epidemiologists <b>compare findings</b> between different outbreak investigations.</p>
-    <div class="grid2">
-      <div class="card"><h4>Components</h4><ul class="bul"><li>Clinical criteria based on <b>simple, objective</b> measures</li><li>Restrictions by <b>time, place and person</b></li><li><b>Must not include the exposure or risk factor</b> being investigated</li></ul></div>
-      <div class="card"><h4>Classification of cases</h4>
-        <dl class="kv"><dt>Confirmed</dt><dd>Has <b>laboratory confirmation</b></dd><dt>Probable</dt><dd>Typical clinical features, <b>without</b> lab confirmation</dd><dt>Possible</dt><dd>(Suspected) <b>fewer</b> of the typical clinical features</dd></dl></div>
-    </div>
-    <p class="example"><b>Slide example</b>CDC case definition for eosinophilia-myalgia syndrome: total eosinophil count &gt; 1000 cells/μL; generalized myalgia severe enough to limit normal activities; exclusion of neoplastic or infectious conditions that could explain it.</p>
-    <p class="why"><b>Why the exposure must not be in the definition</b>Suppose you suspect a fiesta lechon and define a case as "diarrhea <i>after eating lechon</i>". Then every case ate lechon by definition, and lechon will look guilty no matter what. The exposure is what you are testing, so it can't be part of the rule for who counts as a case.</p>
+    <div class="stephead"><span class="sn">2</span><h3>Establish the case definition</h3></div>
+    <p class="prose"><b>Case definition</b> = specific criteria to decide if a person has the disease. Keeps criteria consistent and lets outbreaks be compared.</p>
+    <ul class="bul">
+      <li><b>Includes:</b> simple, objective clinical criteria + restrictions by time, place, person</li>
+      <li><b>Must NOT include</b> the exposure or risk factor being investigated</li>
+    </ul>
+    <dl class="kv">
+      <dt>Confirmed</dt><dd>Laboratory confirmation</dd>
+      <dt>Probable</dt><dd>Typical clinical features, no lab confirmation</dd>
+      <dt>Possible</dt><dd>(Suspected) fewer typical features</dd>
+    </dl>
   </div>
 
   <div class="block" id="s3">
-    <div class="stephead"><span class="sn">3</span><h3>Characterize the epidemic by time, place and person</h3></div>
-    <p class="prose">Use the case-definition criteria. <b>Don't start collecting data until the case definition is set</b>, because it decides what data you need to classify people as affected or unaffected.</p>
-    <div class="grid3">
-      <div class="card"><h4><span class="tag">A · Time</span>Epidemic time curve</h4><p>A histogram of cases by date of onset. <b>X-axis: units of time</b>. <b>Y-axis: number of cases</b>.</p></div>
-      <div class="card"><h4><span class="tag">B · Place</span>Spot map</h4><p>Marks the location of every case. The most famous was made in <b>1855 in London by John Snow</b>, whose map of cholera deaths pointed to the Broad Street pump.</p></div>
-      <div class="card"><h4><span class="tag">C · Person</span>Who got sick</h4><p>Age, gender, race, ethnicity, religion; source of water, milk and food; immunization status; type of work or schooling; travel and contact with other affected persons.</p></div>
-    </div>
-    <p class="why"><b>Why these three</b>Time shows when the exposure probably happened and whether spread is still going on. Place shows where the source is. Person shows who was at risk and what they had in common. Together they point to the hypothesis in step 4.</p>
+    <div class="stephead"><span class="sn">3</span><h3>Characterize by time, place and person</h3></div>
+    <ul class="bul">
+      <li><b>Time:</b> epidemic time curve (x-axis = time, y-axis = number of cases)</li>
+      <li><b>Place:</b> spot map (famous one: John Snow, London, 1855)</li>
+      <li><b>Person:</b> age, sex, race, ethnicity, religion, water/milk/food source, immunization, work or school, travel, contacts</li>
+    </ul>
+    <p class="prose">Don't collect data until the case definition is set.</p>
   </div>
 
   <div class="block" id="s4">
-    <div class="stephead"><span class="sn">4</span><h3>Develop hypotheses: source, pattern of spread, mode of transmission</h3></div>
+    <div class="stephead"><span class="sn">4</span><h3>Develop hypotheses</h3></div>
     <dl class="kv">
-      <dt>Source</dt><dd>The person (the <b>index case</b>) or vehicle (e.g., food, water) that first brought the infection into the community</dd>
-      <dt>Pattern of spread</dt><dd>How the infection gets from the source to the people infected (see the curves below)</dd>
-      <dt>Mode of transmission</dt><dd>Respiratory, fecal-oral, vectorborne, skin to skin, exchange of serum or other body fluids, contact with fomites</dd>
+      <dt>Source</dt><dd>The person (<b>index case</b>) or vehicle (food, water) that brought the infection in</dd>
+      <dt>Mode</dt><dd>Respiratory, fecal-oral, vectorborne, skin to skin, body fluids, fomites</dd>
     </dl>
+    <p class="prose"><b>Pattern of spread:</b></p>
     <div class="tlgrid">
       <figure class="tl" style="margin:0"><h4>Common source · point</h4>
         <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve with one sharp peak">
@@ -913,14 +802,14 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
           <rect class="bar" x="70" y="88" width="16" height="12"/><rect class="bar" x="88" y="60" width="16" height="40"/><rect class="bar" x="106" y="22" width="16" height="78"/><rect class="bar" x="124" y="44" width="16" height="56"/><rect class="bar" x="142" y="76" width="16" height="24"/><rect class="bar" x="160" y="92" width="16" height="8"/>
           <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
         </svg>
-        <p>Everyone exposed at <b>one specific time</b>, e.g., one contaminated meal. Gives one sharp rise and fall, spanning about one incubation period.</p></figure>
+        <p><b>Point source:</b> all exposed at one time (one meal). One sharp peak.</p></figure>
       <figure class="tl" style="margin:0"><h4>Common source · continuous</h4>
         <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve that rises and stays on a plateau">
           <line class="grid" x1="20" y1="100" x2="290" y2="100"/>
           <rect class="bar" x="40" y="84" width="16" height="16"/><rect class="bar" x="58" y="56" width="16" height="44"/><rect class="bar" x="76" y="44" width="16" height="56"/><rect class="bar" x="94" y="40" width="16" height="60"/><rect class="bar" x="112" y="46" width="16" height="54"/><rect class="bar" x="130" y="42" width="16" height="58"/><rect class="bar" x="148" y="48" width="16" height="52"/><rect class="bar" x="166" y="44" width="16" height="56"/><rect class="bar" x="184" y="70" width="16" height="30"/><rect class="bar" x="202" y="90" width="16" height="10"/>
           <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
         </svg>
-        <p>People <b>repeatedly exposed</b> to the same source over days or longer, e.g., a contaminated well. Gives a plateau that falls only when the source is removed.</p></figure>
+        <p><b>Continuous common source:</b> repeated exposure to one source (a well). Plateau until removed.</p></figure>
       <figure class="tl" style="margin:0"><h4>Propagated</h4>
         <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve with successive taller waves">
           <line class="grid" x1="20" y1="100" x2="290" y2="100"/>
@@ -930,7 +819,7 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
           <rect class="bar" x="236" y="60" width="14" height="40"/><rect class="bar" x="252" y="30" width="14" height="70"/><rect class="bar" x="268" y="52" width="14" height="48"/>
           <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
         </svg>
-        <p><b>Person-to-person</b> spread over time. Waves about one incubation period apart, each one usually bigger.</p></figure>
+        <p><b>Propagated:</b> person-to-person over time. Growing waves.</p></figure>
       <figure class="tl" style="margin:0"><h4>Mixed</h4>
         <svg viewBox="0 0 300 120" role="img" aria-label="Epidemic curve with a sharp first peak followed by smaller later waves">
           <line class="grid" x1="20" y1="100" x2="290" y2="100"/>
@@ -939,41 +828,35 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
           <rect class="bar2" x="232" y="84" width="16" height="16"/><rect class="bar2" x="250" y="78" width="16" height="22"/>
           <text class="cap" x="155" y="115" text-anchor="middle">time of onset →</text>
         </svg>
-        <p><b>Common source first</b>, then <b>secondary person-to-person</b> cases (in a different color), e.g., a food-borne outbreak that spreads in households.</p></figure>
+        <p><b>Mixed:</b> common source first, then person-to-person spread.</p></figure>
     </div>
-    <p class="note"><b>Note</b>The curve shapes are typical textbook patterns to help you recognize each one, not data from the slides.</p>
-    <p class="why"><b>Why the curve shape tells you the pattern</b>Everyone exposed at once gets sick within one incubation period, so you see one peak. A source that stays contaminated keeps producing cases, so you see a plateau. In person-to-person spread, each generation of cases infects the next, so the waves are spaced one incubation period apart.</p>
+    <p class="note"><b>Note</b>Curve shapes are typical patterns, not slide data.</p>
   </div>
 
   <div class="block" id="s5">
     <div class="stephead"><span class="sn">5</span><h3>Test hypotheses</h3></div>
-    <div class="grid2">
-      <div class="card"><h4><span class="tag">1</span>Laboratory investigations</h4><ol class="num"><li>Cultures from patients and, if appropriate, from possible vehicles (food, water)</li><li>Stool examinations for ova and parasites</li><li>Serum antibody tests, e.g., <b>acute and convalescent</b> samples to look for a rise in antibodies</li><li>Tests for non-microbiologic agents such as toxins or drugs</li></ol></div>
-      <div class="card"><h4><span class="tag">2</span>Epidemiologic investigation</h4><p>The <b>efficient</b> way to test hypotheses is a <b>case-control study</b>: compare what the sick (cases) and the well (controls) were exposed to.</p></div>
-    </div>
-    <p class="why"><b>Why paired acute and convalescent sera</b>A single antibody result can't tell an old infection from a new one. If antibodies <i>rise</i> between the sample taken when sick and the one taken weeks later, the infection is recent, which links it to this outbreak.</p>
-    <p class="why"><b>Why case-control fits an outbreak</b>The cases already exist, and you need an answer fast. A case-control study can ask about many possible exposures (each dish, the water, contacts) in a few days. A cohort would take far too long.</p>
+    <ul class="bul">
+      <li><b>Lab:</b> cultures (patients, food, water) · stool exam for ova and parasites · <b>acute and convalescent sera</b> (rising antibodies) · tests for toxins or drugs</li>
+      <li><b>Epidemiologic:</b> <b>case-control study</b> (the efficient way)</li>
+    </ul>
   </div>
 
   <div class="block" id="s6">
     <div class="stephead"><span class="sn">6</span><h3>Initiate control measures</h3></div>
-    <div class="grid2">
-      <div class="card"><h4><span class="tag">1</span>Sanitation</h4><p>Modify the environment:</p><ol class="num"><li>Remove the pathogen from its sources (water, food)</li><li>Remove the infected human source from where they can spread it (<b>quarantine</b>)</li><li>Prevent contact with the source by cleaning the environment or removing susceptible people (<b>evacuation</b>)</li></ol></div>
-      <div class="card"><h4><span class="tag">2</span>Prophylaxis</h4><p>Put a <b>barrier to infection</b>, such as a vaccine, inside susceptible hosts. Routine immunizations usually start in infancy. Short-term protection is also available for travelers to countries with endemic disease.</p></div>
-      <div class="card"><h4><span class="tag">3</span>Diagnosis and treatment</h4><p>Treat infected people (e.g., TB, syphilis, meningococcal meningitis) <b>so they don't spread it to others</b>.</p></div>
-      <div class="card"><h4><span class="tag">4</span>Control of disease vectors</h4><p>Mosquitoes (malaria, dengue, yellow fever) and <i>Ixodes</i> ticks (Lyme disease).</p></div>
-    </div>
-    <p class="why"><b>Why four types</b>Each one breaks a different link in the chain of infection. Sanitation targets the source, prophylaxis protects the host, treatment shortens how long a case is infectious, and vector control stops the carrier.</p>
+    <dl class="kv">
+      <dt>Sanitation</dt><dd>Modify the environment: remove the agent from food/water · remove the human source (<b>quarantine</b>) · prevent contact (cleaning, <b>evacuation</b>)</dd>
+      <dt>Prophylaxis</dt><dd>A barrier in the host, e.g., <b>vaccine</b></dd>
+      <dt>Diagnosis &amp; treatment</dt><dd>Treat the infected so they don't spread it (TB, syphilis, meningococcal meningitis)</dd>
+      <dt>Vector control</dt><dd>Mosquitoes (malaria, dengue, yellow fever), <i>Ixodes</i> ticks (Lyme disease)</dd>
+    </dl>
   </div>
 
   <div class="block" id="s7">
-    <div class="stephead"><span class="sn">7</span><h3>Initiate follow-up surveillance to evaluate control measures</h3></div>
-    <p class="prose">No medical or public health intervention is adequate without follow-up surveillance of the problem that caused the outbreak. This step evaluates whether the control measures worked. If possible, surveillance after an outbreak should be <b>active</b>, because it is more reliable than passive.</p>
-    <p class="why"><b>Why active after an outbreak</b>Right after a control measure, the question is whether cases have truly stopped. Passive reporting could miss the few remaining cases. Actively looking for them confirms the outbreak is really over.</p>
+    <div class="stephead"><span class="sn">7</span><h3>Follow-up surveillance</h3></div>
+    <p class="prose">Evaluates whether control measures worked. Should be <b>active</b> if possible (more reliable than passive).</p>
   </div>
 </section>
 
-<!-- ================= PRACTICE ================= -->
 <section class="unit" id="practice">
   <div class="unit-head">
     <span class="no">Practice</span>
@@ -981,7 +864,7 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
     <p>Tap an answer. You'll see right away whether it's correct, along with the explanation. Items marked <b>slide</b> are the lecture's own practice activity; the rest were written for this reviewer. The choices are shuffled each time you start over.</p>
   </div>
   <div class="scorebar" id="scorebar">
-    <div class="score"><span class="eyebrow">Score</span><b id="scoreNum">0 / 0</b><span id="scoreLeft" class="left">35 left</span></div>
+    <div class="score"><span class="eyebrow">Score</span><b id="scoreNum">0 / 0</b><span id="scoreLeft" class="left">21 left</span></div>
     <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
     <button class="btn ghost" type="button" id="resetQuiz">Start over</button>
   </div>
@@ -993,7 +876,7 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 
 <footer class="foot">
   <p>Based on the MTY1104 BIOEPI lectures for Weeks 14–16 (A.Y. 2026–2027), prepared by A. J. Gonzales, RMT; A. V. A. Somo, RMT; and P. R. F. Bremner, RMT, MSMT. Main reference: Elmore et al., <i>Jekel's Epidemiology, Biostatistics, Preventive Medicine, and Public Health</i>, 5th ed. (2020).</p>
-  <p>Explanations marked "Why", the curve shapes, the definitions of the special trial designs, and the practice items outside the slide activity were added for study. Check them against your lectures.</p>
+  <p>Curve shapes, the 2×2 summary rows and quiz items outside the slide activity were added for study.</p>
 </footer>
 </div>
 
@@ -1081,44 +964,27 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
     ["A","A5","","In 2026, researchers enroll 1,500 healthy adults, record whether each drinks sugary drinks daily, and check them every year for 10 years for type 2 diabetes.",
       ["Prospective cohort study","Retrospective cohort study","Randomized controlled trial","Cross-sectional survey"],
       "Grouped by <b>exposure</b>, disease-free at the start, and followed <b>from the present into the future</b>. It isn't an RCT, because the participants chose their own drinks; nobody assigned them."],
-    ["A","A6","","Using 2005 employment records of abattoir workers and office staff, investigators check today's lab records to see who has since developed <i>Toxoplasma</i> antibodies.",
-      ["Retrospective cohort study","Case-control study","Prospective cohort study","Nested case-control study"],
-      "Groups were defined by <b>past exposure</b> (abattoir vs office) from historical data and followed up to the present for the outcome. It's still exposure → disease, just using old records."],
-    ["A","A7","","A cohort of 20,000 blood donors gave stored serum in 2015. In 2026, the 80 who developed liver cancer and 320 randomly chosen donors who didn't are tested for a viral marker in their 2015 serum.",
+    ["A","A6","","A cohort of 20,000 blood donors gave stored serum in 2015. In 2026, the 80 who developed liver cancer and 320 randomly chosen donors who didn't are tested for a viral marker in their 2015 serum.",
       ["Nested case-control study","Case-cohort study","Prospective cohort study","Hospital-based case-control study"],
       "Cases and controls were drawn from <b>inside an existing cohort</b> after the outcome appeared, and the stored specimens were tested only for them. It isn't a case-cohort study, because there the controls are picked <i>before</i> any cases develop."],
-    ["A","A8","","Focus groups with mothers in a barangay explore why they delay bringing feverish children to the health center.",
-      ["Qualitative study","Cross-sectional survey","Cross-sectional ecological study","Case-control study"],
-      "Focus groups gather reasons in participants' <b>own words</b>. This generates hypotheses but can't test them."],
-    ["A","A9","","Twenty barangays are randomly assigned either to a household dengue-prevention program or to usual health education, and dengue cases are compared after one year.",
+    ["A","A7","","Twenty barangays are randomly assigned either to a household dengue-prevention program or to usual health education, and dengue cases are compared after one year.",
       ["Cluster randomized controlled trial (field / community trial)","Individual randomized clinical trial","Longitudinal ecological study","Prospective cohort study"],
       "<b>Whole barangays</b> are randomized, not individuals. This avoids contamination between neighbors, and the analysis must account for intra-cluster correlation."],
-    ["A","A10","","Hospitalized pneumonia patients are randomly assigned to a new antibiotic or the standard antibiotic. Neither the patients nor the assessing doctors know which drug each patient got.",
-      ["Randomized double-blinded clinical trial","Cluster randomized field trial","Prospective cohort study","Within-group (before-and-after) design"],
-      "Individuals are randomized in a <b>health facility</b> (clinical trial) and their outcomes are compared between groups. Blinding both patients and assessors prevents post-randomization confounding."],
-    ["A","A11","","Thirty employees have their blood pressure measured, join a 12-week exercise program, and are measured again.",
+    ["A","A8","","Thirty employees have their blood pressure measured, join a 12-week exercise program, and are measured again.",
       ["Within-group (before-and-after) experimental design","Between-group randomized controlled trial","Prospective cohort study","Cross-sectional survey"],
       "There's <b>a single group</b> and each person is their own control. With no separate control group, anything else that changed over those 12 weeks could also explain the result."],
-
     ["B","B1","","A cohort follows 1,000 smokers and 2,000 nonsmokers. Lung cancer develops in 30 smokers and 10 nonsmokers. What is the relative risk (RR)?",
       ["6","3","0.17","25"],
       "<ol><li>Risk in exposed = a/(a+b) = 30/1,000 = 0.030</li><li>Risk in unexposed = c/(c+d) = 10/2,000 = 0.005</li><li>RR = 0.030 / 0.005 = <b>6</b>. Smokers have 6 times the risk.</li></ol><p>3 is a common slip: it comes from dividing the raw counts (30 ÷ 10) without accounting for the group sizes.</p>"],
-    ["B","B2","","Same cohort: 30 cases among 1,000 smokers, 10 among 2,000 nonsmokers. What is the risk difference?",
-      ["25 per 1,000","20 per 1,000","6 per 1,000","5 per 1,000"],
-      "Risk difference = 0.030 − 0.005 = 0.025, which is <b>25 extra cases per 1,000</b> smokers. It's an absolute measure, so it tells you how many cases the exposure adds."],
-    ["B","B3","","A case-control study has 100 lung cancer cases and 100 controls. 60 cases and 25 controls smoked. What is the odds ratio?",
+    ["B","B2","","A case-control study has 100 lung cancer cases and 100 controls. 60 cases and 25 controls smoked. What is the odds ratio?",
       ["4.5","2.4","1.5","0.22"],
       "<ol><li>a = 60 (exposed cases), b = 25 (exposed controls), c = 40 (unexposed cases), d = 75 (unexposed controls)</li><li>OR = (a × d)/(b × c) = (60 × 75)/(25 × 40) = 4,500/1,000 = <b>4.5</b></li></ol>"],
-    ["B","B4","slide","A case-control study of smoking and lung cancer finds OR = 4.5. Which interpretation is correct?",
+    ["B","B3","slide","A case-control study of smoking and lung cancer finds OR = 4.5. Which interpretation is correct?",
       ["Smokers have 4.5 times the odds of lung cancer compared with non-smokers","Smokers have 4.5 times the risk of lung cancer compared with non-smokers","4.5% of smokers will develop lung cancer","Lung cancer patients smoke 4.5 times more cigarettes"],
       "Say <b>odds</b>, not risk. The investigator fixed the number of cases and controls, so a case-control study can't measure risk. It can only compare the odds of exposure."],
-    ["B","B5","","In a case-control study of a diarrheal disease, 10 of 50 cases and 25 of 50 controls had been vaccinated. What is the OR, and what does it mean?",
+    ["B","B4","","In a case-control study of a diarrheal disease, 10 of 50 cases and 25 of 50 controls had been vaccinated. What is the OR, and what does it mean?",
       ["0.25, so vaccination is protective","4.0, so vaccination is a risk factor","0.25, so vaccination is a risk factor","0.4, so there is no association"],
       "a = 10, b = 25, c = 40, d = 25. OR = (10 × 25)/(25 × 40) = 250/1,000 = <b>0.25</b>. Because OR &lt; 1, the exposure is <b>protective</b>."],
-    ["B","B6","","A cohort study finds RR = 1.0 for coffee drinking and a certain cancer. What does this mean?",
-      ["No association between coffee and the cancer","Coffee protects against the cancer","Coffee doubles the risk of the cancer","The RR can't be computed in a cohort"],
-      "RR = 1 means the risk is the <b>same</b> in both groups. Above 1 means a risk factor, and below 1 means protective."],
-
     ["C","C1","","A prevalence survey of a fast-killing cancer finds mostly mild, slow-growing cases. What bias is this?",
       ["Neyman (late-look) bias","Recall bias","Ecological fallacy","Loss to follow-up"],
       "Severe cases died before the survey, so only the longer-lasting, milder cases were left to count. In screening programs this is called <b>length bias</b>."],
@@ -1131,48 +997,21 @@ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
     ["C","C4","","A patient has the typical clinical signs of measles but no laboratory test yet. How is the case classified?",
       ["Probable","Confirmed","Possible (suspected)","Not a case"],
       "<b>Confirmed</b> means lab confirmation. <b>Probable</b> means typical clinical features without lab confirmation. <b>Possible</b> means fewer of the typical features."],
-    ["C","C5","","Another patient has only fever and a mild rash, which are fewer of the typical features of measles. How is the case classified?",
-      ["Possible (suspected)","Probable","Confirmed","Index case"],
-      "Fewer typical features and no lab test make it a <b>possible (suspected)</b> case. The index case is the person who first brought the infection into the community, which is a different idea."],
-    ["C","C6","","Forty wedding guests fall ill between 6 and 30 hours after the reception, and no new cases appear afterward. What pattern of spread is this?",
+    ["C","C5","","Forty wedding guests fall ill between 6 and 30 hours after the reception, and no new cases appear afterward. What pattern of spread is this?",
       ["Common-source, point-source outbreak","Continuous common-source outbreak","Propagated outbreak","Mixed outbreak"],
       "Everyone was exposed at <b>one specific time</b> (the meal), and cases cluster in one sharp peak within one incubation period, with no later waves."],
-    ["C","C7","","A town's cases come in waves about two weeks apart, each one larger than the last. What pattern of spread is this?",
+    ["C","C6","","A town's cases come in waves about two weeks apart, each one larger than the last. What pattern of spread is this?",
       ["Propagated outbreak","Point-source outbreak","Continuous common-source outbreak","Mixed outbreak"],
       "This is <b>person-to-person</b> transmission. Each generation of cases infects the next, so the waves are about one incubation period apart."],
-    ["C","C8","","Residents keep drinking from one contaminated well for three weeks, and cases stay level until the well is closed. What pattern is this?",
-      ["Continuous common-source outbreak","Point-source outbreak","Propagated outbreak","Mixed outbreak"],
-      "People are <b>repeatedly exposed</b> to the same source over days or longer. The curve forms a plateau that drops only when the source is removed."],
-    ["C","C9","","The provincial health office phones every hospital weekly to ask for new leptospirosis cases. What kind of surveillance is this?",
+    ["C","C7","","The provincial health office phones every hospital weekly to ask for new leptospirosis cases. What kind of surveillance is this?",
       ["Active surveillance","Passive surveillance","A case-control study","Follow-up laboratory investigation"],
       "Health authorities <b>reach out</b> to collect the data instead of waiting for reports. It is more complete and timely, but also more expensive and labor-intensive."],
-    ["C","C10","","Which is the FIRST step of an outbreak investigation?",
+    ["C","C8","","Which is the FIRST step of an outbreak investigation?",
       ["Establish the diagnosis","Establish the case definition","Initiate control measures","Develop hypotheses"],
       "First, confirm that the reported disease really is the suspected disease. Remember the smallpox scare that turned out to be chickenpox. The order is: diagnosis → case definition → time/place/person → hypotheses → test → control → follow-up surveillance."],
-    ["C","C11","","Which step comes right after establishing the case definition?",
-      ["Characterize the epidemic by time, place and person","Develop hypotheses","Test hypotheses","Initiate control measures"],
-      "Step 3 is time, place and person. Don't start collecting data until the case definition exists, because the definition decides who counts as a case."],
-    ["C","C12","","Isolating an infected person so they can't spread the disease belongs to which type of control measure?",
-      ["Sanitation","Prophylaxis","Diagnosis and treatment","Control of disease vectors"],
-      "In the slides, sanitation includes removing the human source from environments where they can spread it (<b>quarantine</b>), along with removing the agent from water or food and evacuating susceptible people."],
-    ["C","C13","","Why are paired acute and convalescent serum samples tested?",
-      ["To look for a rise in antibodies that shows a recent infection","To grow the organism in culture","To find ova and parasites","To detect toxins or drugs"],
-      "A single antibody result can't tell an old infection from a new one. A <b>rise</b> between the two samples shows the infection is recent, which links it to this outbreak."],
-    ["C","C14","","What is the most efficient epidemiologic design for testing hypotheses during an outbreak?",
-      ["Case-control study","Prospective cohort study","Randomized controlled trial","Longitudinal ecological study"],
-      "The cases already exist and you need answers fast. A case-control study can compare many exposures, such as each dish, the water and contacts, within days."],
-    ["C","C15","","Why can't an RCT be used to test whether smoking causes lung cancer?",
-      ["It would be unethical to assign people to a harmful exposure","RCTs can't measure cancer outcomes","Smoking can't be randomized statistically","An RCT would be too quick to show cancer"],
-      "Experiments can only assign interventions expected to help, or at least not harm. Harmful exposures are studied with <b>cohort or case-control</b> designs."],
-    ["C","C16","","A rare disease affects 1 in 50,000 people. Which observational design is most practical?",
+    ["C","C9","","A rare disease affects 1 in 50,000 people. Which observational design is most practical?",
       ["Case-control study","Prospective cohort study","Cross-sectional survey","Randomized controlled trial"],
-      "A cohort would need millions of people to get enough cases. A case-control study starts with the existing cases from registries or hospitals. It's best when prevalence is under 1%."],
-    ["C","C17","","Which measure can a case-control study NOT give you?",
-      ["Absolute risk of disease in the exposed","Odds ratio","Odds of exposure among cases","Whether an exposure is protective"],
-      "The investigator fixed how many cases and controls to include, so a/(a+b) isn't a real risk. Only a cohort gives a true (absolute) risk."],
-    ["C","C18","","In a cluster RCT, what must the analysis account for?",
-      ["Intra-cluster correlation","Recall bias","Late-look bias","The ecological fallacy"],
-      "People in the same school or barangay are more alike than people in different clusters. Treating them as fully independent gives overly precise results."]
+      "A cohort would need millions of people to get enough cases. A case-control study starts with the existing cases from registries or hospitals. It's best when prevalence is under 1%."]
   ];
 
   var answered = 0, correct = 0, total = Q.length;
